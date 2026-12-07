@@ -2449,6 +2449,53 @@ body{background:#061E16}
 .hz-push-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#83FFB5;color:#061E16}
 .hz-push-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:720px){.hz-push{margin:14px auto 0!important;text-align:start;font-size:15px;padding:10px 14px;max-width:340px}.hz-push-ic{width:30px;height:30px}}
+/* mobile: photo fills the whole hero */
+@media (max-width:720px){
+.hz::before,.mz[dir="ltr"] .hz::before{inset:0!important;height:auto!important;bottom:0!important;transform:none!important;-webkit-mask-image:none!important;mask-image:none!important;background:url(assets/hero-cafe.jpg) right 0 top 0/180vw auto no-repeat,#061E16!important}
+.hz::after,.mz[dir="ltr"] .hz::after{background:linear-gradient(180deg,rgba(6,30,22,.55) 0%,rgba(6,30,22,.05) 8%,rgba(6,30,22,0) calc(64vw),rgba(6,30,22,.85) calc(93vw),#061E16 calc(100vw),#061E16 100%)!important}
+}
+.bd-it.in{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s!important}
+.bd-it.out{transition:transform .35s cubic-bezier(.7,0,.84,0),opacity .28s!important}
+/* ===== FINDINGS: problem vs solution ===== */
+.pb{position:relative;background:#061E16;color:#F1F8F1;padding:clamp(72px,10svh,120px) 0;border-top:1px solid rgba(241,248,241,.08);scroll-margin-top:24px}
+.pb-wrap{max-width:1240px}
+.pb-head{max-width:760px;margin-bottom:40px}
+.pb-k{font-size:14px;font-weight:600;color:#83FFB5;margin:0 0 12px!important}
+.pb-h{font-family:'Kufam','IBM Plex Sans Arabic',sans-serif!important;font-weight:800;font-size:clamp(28px,3.4vw,46px);line-height:1.6!important;margin:0!important;letter-spacing:0!important}
+.pb-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.pb-col{border-radius:20px;padding:28px}
+.pb-col.old{background:transparent;border:1px solid rgba(241,248,241,.12)}
+.pb-col.new{background:#173223;border:1px solid rgba(131,255,181,.45)}
+.pb-ct{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-size:20px!important;font-weight:700;line-height:1.5!important;margin:0 0 20px!important}
+.pb-tag{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px}
+.old .pb-tag{background:rgba(241,248,241,.08);color:rgba(241,248,241,.7)}
+.new .pb-tag{background:#83FFB5;color:#061E16}
+.old .pb-ct{color:rgba(241,248,241,.82)}
+.pb-list{list-style:none;margin:0!important;padding:0!important;display:grid;gap:18px}
+.pb-list li{display:flex;gap:14px;align-items:flex-start}
+.pb-ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+.pb-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.old .pb-ic{background:rgba(235,110,110,.12);color:#F0A0A0}
+.new .pb-ic{background:#83FFB5;color:#061E16}
+.pb-list b{display:block;font-weight:600;font-size:17px;line-height:1.5}
+.pb-list li>span:last-child>span{display:block;font-weight:400;font-size:15.5px;line-height:1.65;color:var(--mute);margin-top:2px}
+.old .pb-list b{color:rgba(241,248,241,.86)}
+.new .pb-list li>span:last-child>span{color:rgba(241,248,241,.86)}
+@media (max-width:760px){.pb{padding:56px 0}.pb-head{margin-bottom:24px}.pb-grid{grid-template-columns:1fr;gap:14px}.pb-col{padding:20px}.pb-list b{font-size:16px}.pb-list li>span:last-child>span{font-size:16px}}
+/* ===== HOW IT WORKS: 3 steps ===== */
+.h3s{position:relative;background:#061E16;color:#F1F8F1;padding:clamp(72px,10svh,120px) 0;border-top:1px solid rgba(241,248,241,.08);scroll-margin-top:24px}
+.h3s-wrap{max-width:1240px}
+.h3s-list{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:none;position:relative}
+.h3s-step{position:relative;border-radius:20px;padding:26px;background:#0A2A1E;border:1px solid rgba(241,248,241,.12);display:flex;flex-direction:column}
+.h3s-step+.h3s-step::before{content:"";position:absolute;top:47px;inset-inline-end:100%;width:20px;height:2px;background:rgba(131,255,181,.45)}
+.h3s-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.h3s-n{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#83FFB5;color:#061E16;font-weight:700;font-size:20px}
+.h3s-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(131,255,181,.1);color:#83FFB5}
+.h3s-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.h3s-t{font-family:'Kufam','IBM Plex Sans Arabic',sans-serif!important;font-weight:800;font-size:21px!important;line-height:1.6!important;margin:0 0 6px!important}
+.h3s-d{font-size:16px;line-height:1.7;color:var(--mute);margin:0 0 16px!important}
+.h3s-time{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:600;color:#83FFB5;padding:4px 10px;border-radius:99px;border:1px solid rgba(131,255,181,.35)}
+@media (max-width:900px){.h3s-list{grid-template-columns:1fr;gap:14px}.h3s-step+.h3s-step::before{top:auto;bottom:100%;inset-inline-end:auto;inset-inline-start:47px;width:2px;height:14px}.h3s{padding:56px 0}.h3s-step{padding:20px}}
 </style>
 </helmet>
 <div class="mz" id="top" dir="{{ dir }}" lang="{{ lang }}" style="font-family: {{ font }}">
@@ -2635,6 +2682,27 @@ body{background:#061E16}
 </aside>
 </div>
 <div class="dm-cv"><h3 class="dm-cvh">{{ dm.x.cvH }}</h3><p>{{ dm.x.cvP }}</p><div class="dm-row c"><a class="dm-btn p" href="{{ dm.urlLaunch }}" target="_blank" rel="noopener noreferrer" onClick="{{ dm.clickLaunch }}"><span>{{ dm.x.cv1 }}</span></a><a class="dm-btn g" href="{{ dm.urlBook }}" target="_blank" rel="noopener noreferrer" onClick="{{ dm.clickBook }}"><span>{{ dm.x.cv2 }}</span></a></div></div>
+</div>
+</section>
+
+<!-- 03 FINDINGS: problem vs solution -->
+<section id="why" class="pb" aria-labelledby="pb-h">
+<div class="wrap pb-wrap">
+<div class="pb-head"><p class="pb-k">{{ pb.x.kick }}</p><h2 id="pb-h" class="pb-h">{{ pb.x.h }}</h2></div>
+<div class="pb-grid">
+<div class="pb-col old"><h3 class="pb-ct"><span class="pb-tag">{{ pb.x.oldTag }}</span>{{ pb.x.oldT }}</h3>
+<ul class="pb-list"><sc-for list="{{ pb.old }}" as="o" hint-placeholder-count="4"><li><span class="pb-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"></path></svg></span><span><b>{{ o.t }}</b><span>{{ o.d }}</span></span></li></sc-for></ul></div>
+<div class="pb-col new"><h3 class="pb-ct"><span class="pb-tag">{{ pb.x.newTag }}</span>{{ pb.x.newT }}</h3>
+<ul class="pb-list"><sc-for list="{{ pb.neu }}" as="o" hint-placeholder-count="4"><li><span class="pb-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span><b>{{ o.t }}</b><span>{{ o.d }}</span></span></li></sc-for></ul></div>
+</div>
+</div>
+</section>
+
+<!-- 04 HOW IT WORKS: 3 steps -->
+<section id="how3" class="h3s" aria-labelledby="h3s-h">
+<div class="wrap h3s-wrap">
+<div class="pb-head"><p class="pb-k">{{ h3.x.kick }}</p><h2 id="h3s-h" class="pb-h">{{ h3.x.h }}</h2></div>
+<ol class="h3s-list"><sc-for list="{{ h3.steps }}" as="o" hint-placeholder-count="3"><li class="h3s-step"><div class="h3s-top"><span class="h3s-n">{{ o.n }}</span><span class="h3s-ic" aria-hidden="true"><sc-if value="{{ o.i1 }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"></path><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8zM14 14h2v2h-2z"></path></svg></sc-if><sc-if value="{{ o.i2 }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M9 8h6M9 12h6"></path></svg></sc-if><sc-if value="{{ o.i3 }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"></path></svg></sc-if></span></div><h3 class="h3s-t">{{ o.t }}</h3><p class="h3s-d">{{ o.d }}</p><span class="h3s-time">{{ o.time }}</span></li></sc-for></ol>
 </div>
 </section>
 
@@ -3274,7 +3342,7 @@ class Component extends DCLogic {
       tryIt: function () { self.goTo('story'); },
       bidoon: X.bens[0].w,
       bens: X.bens.map(function (b) { return { w: b.w, r: b.r }; }),
-      rot: X.bens.map(function (b, i) { var bi = s.bdI || 0; return { t: b.r, hid: i !== bi, cls: 'bd-it' + (i === bi ? ' in' : (i === s.bdPrev ? ' out' : '')) }; }),
+      rot: X.bens.map(function (b, i) { var bi = s.bdW || 0; return { t: b.r, hid: i !== bi, cls: 'bd-it' + (i === bi ? ' in' : (i === s.bdWPrev ? ' out' : '')) }; }),
       ind: X.bens.map(function (b, i) { var on = i === (s.bdI || 0); return { on: on, label: X.pick + b.w + ' ' + b.r, cls: 'bd-ind' + (on ? ' on' : '') + (on && s.bdStarted && !s.bdPaused && !s.reduced ? ' run' : ''), pick: function () { self.bdGo(i, true); } }; }),
       isPaused: !!s.bdPaused, notPaused: !s.bdPaused, pauseLabel: s.bdPaused ? X.play : X.pause,
       pauseToggle: function () { var p = !self.S().bdPaused; self.setState({ bdPaused: p, bdStarted: true, txTouched: false }); },
@@ -3305,6 +3373,7 @@ class Component extends DCLogic {
       self.setState({ bdStarted: true });
       if (!s0.bdPaused) self.bdGo(1, false);
       self._bdAt = Date.now(); self._bd = setInterval(function () { var s1 = self.S(); if (s1.reduced || document.hidden) { self._bdAt = Math.max(self._bdAt, Date.now() - 1500); return; } var dur = [7400, 4600, 5200][s1.bdI || 0]; if (Date.now() - self._bdAt < dur) return; self._bdAt = Date.now(); self.bdGo(((s1.bdI || 0) + 1) % 3, false); }, 250);
+      self._bdw = setInterval(function () { var s2 = self.S(); if (s2.reduced || document.hidden) return; var w = s2.bdW || 0; self.setState({ bdW: (w + 1) % 3, bdWPrev: w }); }, 1100);
     }, 600);
     this._hw = setInterval(function () { var s = self.S(); if (s.hwAuto && !s.hm && !s.reduced && !document.hidden) self.hwGo((s.hwSel + 1) % 4, true); }, 5000);
     var mm = function (q) { return window.matchMedia ? window.matchMedia(q).matches : false; };
@@ -3330,7 +3399,7 @@ class Component extends DCLogic {
   }
 
   heroUnmount() {
-    clearInterval(this._hw); (this._phT || []).forEach(clearTimeout); if (this._out) document.removeEventListener('pointerdown', this._out); clearTimeout(this._bdT); clearInterval(this._bd); (this._hmT || []).forEach(clearTimeout); clearTimeout(this._ldn); clearTimeout(this._ldr); clearTimeout(this._n1); clearTimeout(this._n2);
+    clearInterval(this._hw); (this._phT || []).forEach(clearTimeout); if (this._out) document.removeEventListener('pointerdown', this._out); clearTimeout(this._bdT); clearInterval(this._bd); clearInterval(this._bdw); (this._hmT || []).forEach(clearTimeout); clearTimeout(this._ldn); clearTimeout(this._ldr); clearTimeout(this._n1); clearTimeout(this._n2);
     if (this._mag) window.removeEventListener('mousemove', this._mag);
     if (this._io) this._io.disconnect();
     if (this._sio) this._sio.disconnect(); if (this._hio) this._hio.disconnect(); if (this._depth) window.removeEventListener('mousemove', this._depth); if (this._glass) document.removeEventListener('pointermove', this._glass); clearTimeout(this._selT); clearTimeout(this._qzT); clearTimeout(this._qzW); clearTimeout(this._qzW2); clearInterval(this._qzI); clearTimeout(this._lyT); clearTimeout(this._fqT);
@@ -4224,6 +4293,35 @@ class Component extends DCLogic {
     };
   }
 
+  pbVals(lang) {
+    var X = {
+      ar: { kick: 'ليش برامج الولاء التقليدية ما عادت تشتغل؟', h: 'عادات زبائنك تغيّرت. برنامج الولاء لازم يتغيّر وياهم.',
+        oldTag: 'الطريقة القديمة', oldT: 'بطاقات ورق وتطبيقات منفصلة', newTag: 'الطريقة الحديثة', newT: 'ويّا ميّــــز',
+        old: [['تضيع أو تنرمي', '80% من بطاقات الورق تنتهي منسية بجرّار أو بالزبالة.'], ['صفر بيانات عن زبائنك', 'تختم ورق بدون ما تعرف اسم زبونك ولا إيميله ولا رقمه.'], ['تطبيقات محد ينزّلها', 'ماكو زبون يحب ينزّل تطبيق ثاني ويسوي باسوورد عند الكاشير.'], ['ماكو طريقة ترجّعهم', 'لمن يكون الشغل هادي بنص الأسبوع، ما عندك طريقة مباشرة تدعو زبائنك يرجعون.']],
+        neu: [['دايماً بالجيب', 'البطاقة تعيش مباشرة بـ Apple Wallet أو Google Wallet مال الزبون.'], ['قاعدة بيانات زبائن تلقائية', 'كل بطاقة تنضاف تحفظ الاسم الأول والإيميل ورقم الهاتف وتاريخ الميلاد، ومتوافقة 100% ويّا GDPR.'], ['بدون تنزيل', 'مسحة رمز QR لعشر ثواني، وتنضاف بطاقة الولاء.'], ['تواصل مباشر', 'توصل لزبائنك مباشرة حتى تملي محلك بأوقات الهدوء.']] },
+      en: { kick: 'Why traditional loyalty programmes no longer work', h: 'Your customers’ habits have changed. Your loyalty programme must evolve with them.',
+        oldTag: 'The old model', oldT: 'Paper cards & standalone apps', newTag: 'The modern model', newT: 'With MAYYEZ',
+        old: [['Lost or thrown away', '80% of paper cards end up forgotten at the bottom of a drawer or in the bin.'], ['Zero customer data', 'You stamp paper blindly without knowing your customers’ names, emails or phone numbers.'], ['Ignored mobile apps', 'No shopper wants to download another app and create a password at the checkout.'], ['No way to bring them back', 'When business is quiet on weekdays, you have no direct way to invite customers back.']],
+        neu: [['Always in pocket', 'The pass lives directly in the customer’s Apple Wallet or Google Wallet.'], ['Automated customer database', 'Each card added captures first name, email, phone number and birthday (100% GDPR compliant).'], ['Zero download', 'A 10-second QR code scan is all it takes to install the loyalty pass.'], ['Direct re-engagement', 'Reach your customers directly to fill your store during slow hours.']] }
+    }[lang];
+    var m = function (a) { return a.map(function (r) { return { t: r[0], d: r[1] }; }); };
+    return { x: X, old: m(X.old), neu: m(X.neu) };
+  }
+
+  h3Vals(lang) {
+    var X = {
+      ar: { kick: 'شلون يشتغل؟', h: 'رحلة سلسة، مصمّمة للسرعة عند الكاشير.',
+        steps: [['الزبون يمسح بالمحل', 'عند الكاونتر أو الطاولة، زبونك يمسح رمز QR على الستاند ويدخل معلوماته بعشر ثواني من موبايله.', '10 ثواني'],
+                ['البطاقة تنحفظ بموبايله', 'بدون ما ينزّل شي من App Store أو Google Play، بطاقة الولاء تنحفظ مباشرة بـ Apple Wallet أو Google Wallet.', 'بدون تنزيل'],
+                ['أنت تثبّت وتبني الولاء', 'بكل زيارة، امسح بطاقته بثانيتين حتى تضيف نقاط، وتستبدل مكافآت، وتشغّل متابعات تلقائية.', 'ثانيتين بالزيارة']] },
+      en: { kick: 'How does it work?', h: 'A frictionless journey crafted for speed at checkout.',
+        steps: [['Customer scans in store', 'At the counter or table, your customer scans the QR code on your display and enters their details in 10 seconds on their phone.', '10 seconds'],
+                ['The card is saved to their phone', 'Without downloading anything from the App Store or Google Play, their loyalty pass is saved directly to Apple Wallet or Google Wallet.', 'No download'],
+                ['You validate and build loyalty', 'On every visit, scan their card in 2 seconds to add points, redeem rewards and trigger automated follow-ups.', '2 seconds a visit']] }
+    }[lang];
+    return { x: X, steps: X.steps.map(function (r, i) { return { n: String(i + 1), t: r[0], d: r[1], time: r[2], i1: i === 0, i2: i === 1, i3: i === 2 }; }) };
+  }
+
   renderVals() {
     var self = this;
     var s = this.S();
@@ -4446,7 +4544,7 @@ class Component extends DCLogic {
 
     var FDV = this.finderVals(lang, s); var HZ = this.heroVals(lang, s, face); var PH = HZ; 
     return {
-      isAr: ar, notAr: !ar, hz: HZ, ph: PH, tx: this.txVals(lang, s), st: this.storyVals(lang), qz: this.qzVals(lang, s), dm: this.dmVals(lang, s), ct: this.ctVals(lang, s, FDV), railAria: ar ? 'أقسام الصفحة' : 'Page sections', railCls: s.curSec === 2 ? 'rail light' : 'rail', rail: (ar ? ['ميّــــز زبائنك', 'جرّبها بنفسك', 'ميّــــز لشغلك', 'خلّينا نحچي'] : ['Set customers apart', 'Try it yourself', 'For your business', 'Let’s talk']).map(function (t, i) { var on = (s.curSec || 0) === i; return { t: t, on: on, cur: on ? 'true' : 'false', cls: 'rail-i' + (on ? ' on' : ''), go: function () { self.goTo(['hero', 'try', 'finder', 'contact'][i]); } }; }), ty: this.tryVals(lang, s), lang: lang, dir: ar ? 'rtl' : 'ltr', t: T,
+      isAr: ar, notAr: !ar, hz: HZ, ph: PH, tx: this.txVals(lang, s), st: this.storyVals(lang), qz: this.qzVals(lang, s), dm: this.dmVals(lang, s), pb: this.pbVals(lang), h3: this.h3Vals(lang), ct: this.ctVals(lang, s, FDV), railAria: ar ? 'أقسام الصفحة' : 'Page sections', railCls: s.curSec === 2 ? 'rail light' : 'rail', rail: (ar ? ['ميّــــز زبائنك', 'جرّبها بنفسك', 'ميّــــز لشغلك', 'خلّينا نحچي'] : ['Set customers apart', 'Try it yourself', 'For your business', 'Let’s talk']).map(function (t, i) { var on = (s.curSec || 0) === i; return { t: t, on: on, cur: on ? 'true' : 'false', cls: 'rail-i' + (on ? ' on' : ''), go: function () { self.goTo(['hero', 'try', 'finder', 'contact'][i]); } }; }), ty: this.tryVals(lang, s), lang: lang, dir: ar ? 'rtl' : 'ltr', t: T,
       font: ar ? "'IBM Plex Sans Arabic', 'Manrope', system-ui, sans-serif" : "'Manrope', 'IBM Plex Sans Arabic', system-ui, sans-serif",
       navCls: navCls,
       menuOpen: !!s.menu, capCls: s.menu ? 'nv open' : 'nv', capKey: function (e) { if (e.key === 'Escape' && self.S().menu) { self.setState({ menu: false }); var b = document.querySelector('.cap-btn'); if (b) b.focus(); } }, menuClosed: !s.menu, menuAria: s.menu ? T.nav.close : T.nav.open,
