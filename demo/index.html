@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAYYEZ | ميّز — تجربة حيّة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kufam:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="qr.js"></script>
+<style>
+:root{
+  --midnight:#061E16;--forest:#173223;--mint:#9BDAAB;--neon:#83FFB5;--emerald:#00D67E;--glacier:#F1F8F1;
+  --ink:#061E16;--paper:#F1F8F1;--mute:rgba(241,248,241,.74);--line:rgba(241,248,241,.12);--panel:#0A2A1E;
+  --display:'Kufam','IBM Plex Sans Arabic',system-ui,sans-serif;--body:'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1)
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--midnight);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(6,30,22,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:40px;height:34px;flex:none}
+.brand b{font-family:var(--display);font-weight:800;font-size:24px;color:var(--neon);line-height:1}
+.brand small{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.06em}
+.top-act{display:flex;align-items:center;gap:8px}
+.lang{height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600;font-size:14px}
+.lang:hover{border-color:rgba(131,255,181,.4)}
+
+/* intro */
+.intro{padding:56px 0 28px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--neon);margin:0 0 14px}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px rgba(0,214,126,.18);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(0,214,126,0)}}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.4vw,56px);line-height:1.3;margin:0;max-width:16em}
+.intro p{font-size:clamp(16px,1.4vw,19px);font-weight:500;color:var(--mute);margin:14px 0 0;max-width:36em}
+
+/* layout */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,420px);gap:56px;align-items:start;padding-bottom:72px}
+.side{position:sticky;top:88px}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 10px}
+.sel{margin-bottom:26px}
+
+/* programme selector */
+.prog{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{position:relative;display:flex;gap:14px;align-items:flex-start;text-align:start;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:transparent;cursor:pointer;transition:border-color .25s,background-color .25s,transform .15s}
+.opt:hover{border-color:rgba(131,255,181,.36)}
+.opt:active{transform:scale(.985)}
+.opt[aria-checked="true"]{background:var(--forest);border-color:var(--neon)}
+.opt .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:rgba(131,255,181,.1);color:var(--neon);flex:none;transition:background-color .25s,color .25s}
+.opt[aria-checked="true"] .ic{background:var(--neon);color:var(--midnight)}
+.opt .ic svg{width:22px;height:22px}
+.opt b{display:block;font-weight:700;font-size:17px;line-height:1.4}
+.opt span{display:block;font-size:14px;color:var(--mute);line-height:1.55;margin-top:2px}
+
+/* device segmented */
+.dev{display:inline-flex;padding:4px;border-radius:12px;border:1px solid var(--line);gap:4px}
+.dev button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:9px;background:transparent;cursor:pointer;font-weight:600;font-size:14.5px;color:var(--mute);transition:background-color .25s,color .25s}
+.dev button svg{width:16px;height:16px}
+.dev button[aria-checked="true"]{background:var(--paper);color:var(--midnight)}
+.detect{font-size:13px;color:var(--mute);margin:8px 0 0}
+.detect b{color:var(--neon);font-weight:600}
+
+/* steps */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.step{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--panel);display:flex;flex-direction:column}
+.step .no{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--neon);margin:0 0 8px}
+.step .no em{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--neon);color:var(--midnight);font-weight:700;font-size:13px}
+.step h2{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.45;margin:0}
+.step p.d{font-size:15px;color:var(--mute);margin:6px 0 0}
+.how{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:14.5px}
+.how li{display:flex;gap:10px;align-items:flex-start}
+.how li::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--emerald);margin-top:.7em}
+.qrbox{margin:18px 0 0;display:flex;gap:14px;align-items:center}
+.qr{width:132px;height:132px;flex:none;border-radius:12px;overflow:hidden;background:#fff;padding:0;transition:opacity .3s}
+.qr svg{display:block;width:100%;height:100%}
+.qr.swap{opacity:0}
+.qrbox p{margin:0;font-size:13.5px;color:var(--mute);line-height:1.55}
+.qrbox p b{display:block;color:var(--paper);font-weight:600;font-size:14px}
+.na{margin:18px 0 0;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:1px dashed rgba(241,248,241,.22);font-size:14px;color:var(--mute)}
+.na svg{width:18px;height:18px;flex:none;margin-top:.2em;color:#EBC97F}
+.act{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:12px;border:0;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .15s,filter .2s,background-color .2s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.98)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-p{background:var(--neon);color:var(--midnight)}
+.btn-p:hover{filter:brightness(1.06)}
+.btn-g{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px rgba(241,248,241,.3)}
+.btn-g:hover{box-shadow:inset 0 0 0 1px rgba(241,248,241,.6)}
+.btn[aria-disabled="true"]{opacity:.42;pointer-events:none;filter:grayscale(.4)}
+.badge{display:inline-flex;justify-content:center}
+.badge img{height:52px;width:auto;display:block}
+.note{font-size:12.5px;color:var(--mute);text-align:center}
+
+/* one phone */
+.one{margin-top:16px;border-radius:16px;padding:22px;border:1px solid rgba(131,255,181,.28);background:linear-gradient(0deg,rgba(131,255,181,.04),rgba(131,255,181,.04)),var(--midnight);display:grid;grid-template-columns:auto 1fr;gap:16px}
+.one .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(131,255,181,.12);color:var(--neon)}
+.one .ic svg{width:22px;height:22px}
+.one h3{margin:0;font-size:18px;font-weight:700}
+.one p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.one .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.one .row .btn{min-height:46px;font-size:15px}
+.priv{margin-top:16px;display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mute)}
+.priv svg{width:18px;height:18px;flex:none;margin-top:.15em;color:var(--mint)}
+
+/* phone */
+.phone{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:340/700;border-radius:54px;background:#0B0F0D;padding:11px;box-shadow:inset 0 0 0 1.5px #2C3530,inset 0 0 0 8px #111714,0 50px 90px -40px rgba(0,0,0,.8);container-type:inline-size}
+.phone::after{content:"";position:absolute;top:14px;left:50%;translate:-50% 0;width:31%;height:8.4cqw;border-radius:99px;background:#000;z-index:5}
+.scr{position:relative;height:100%;border-radius:44px;overflow:hidden;transition:background-color .5s var(--ease)}
+.scr.ap{background:#000;color:#fff}
+.scr.gg{background:#F6F8F7;color:#1F1F1F}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:4.6cqw 8cqw 0;font-size:4.4cqw;font-weight:600;direction:ltr;height:13cqw}
+.sb i{display:inline-flex;gap:1.4cqw;align-items:center}
+.sb i span{display:block;width:6.6cqw;height:3.2cqw;border-radius:1cqw;border:.35cqw solid currentColor;position:relative}
+.sb i span::after{content:"";position:absolute;inset:.5cqw;right:1.4cqw;background:currentColor;border-radius:.4cqw}
+.wbar{display:flex;align-items:center;justify-content:space-between;padding:2cqw 6cqw;font-size:4.4cqw;direction:ltr}
+.scr.ap .wbar b{font-weight:600;color:#0A84FF}
+.scr.ap .wbar i{display:grid;place-items:center;width:7.6cqw;height:7.6cqw;border-radius:50%;background:#2C2C2E;font-style:normal;font-weight:800;letter-spacing:.1em;font-size:3.4cqw}
+.scr.gg .wbar{font-weight:500}
+.scr.gg .wbar b{font-weight:500;font-size:5.2cqw}
+.scr.gg .wbar i{font-style:normal;font-size:5cqw;color:#444}
+/* card */
+.card{position:relative;margin:3cqw 5cqw 0;border-radius:4.4cqw;overflow:hidden;cursor:pointer;transform-style:preserve-3d;transition:transform .6s var(--ease),box-shadow .3s;outline:none}
+.card:focus-visible{box-shadow:0 0 0 .8cqw var(--neon)}
+.card.tap{transform:scale(.98)}
+.scr.ap .card{background:var(--forest);color:var(--paper);border-radius:3.6cqw}
+.scr.gg .card{background:var(--forest);color:var(--paper);border-radius:6cqw}
+.c-h{display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding:4.4cqw 5cqw 3cqw}
+.c-logo{display:flex;align-items:center;gap:2.4cqw;font-weight:700;font-size:4.6cqw;min-width:0}
+.c-logo u{text-decoration:none;display:grid;place-items:center;width:9cqw;height:9cqw;border-radius:2.4cqw;background:var(--neon);color:var(--midnight);font-family:var(--display);font-weight:800;font-size:5cqw;flex:none}
+.c-hv{text-align:end;line-height:1.2}
+.c-hv small{display:block;font-size:2.9cqw;opacity:.75;font-weight:600}
+.c-hv b{font-size:5.6cqw;font-weight:700;font-variant-numeric:tabular-nums}
+.strip{position:relative;padding:3cqw 5cqw 4cqw;min-height:27cqw;display:flex;flex-direction:column;justify-content:center}
+.big{font-size:12cqw;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;direction:ltr;text-align:end}
+.big small{font-size:4.4cqw;font-weight:600;opacity:.8;margin-inline-start:1.4cqw}
+.bar{height:1.6cqw;border-radius:2cqw;background:rgba(241,248,241,.18);margin-top:3cqw;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--neon);border-radius:inherit;transition:width .8s var(--ease)}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:2.4cqw}
+.stamps i{aspect-ratio:1;border-radius:50%;border:.5cqw dashed rgba(241,248,241,.38);display:grid;place-items:center;transition:background-color .4s,border-color .4s,transform .4s var(--ease)}
+.stamps i.on{background:var(--neon);border:0;color:var(--midnight)}
+.stamps i.on svg{width:55%;height:55%}
+.stamps i.gift{border-color:var(--neon);color:var(--neon)}
+.stamps i.gift svg{width:55%;height:55%}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:2cqw 4cqw;padding:0 5cqw 4cqw}
+.fields small{display:block;font-size:2.9cqw;opacity:.72;font-weight:600}
+.fields b{display:block;font-size:4.1cqw;font-weight:600;line-height:1.35}
+.fields div:nth-child(2n){text-align:end}
+.code{display:flex;flex-direction:column;align-items:center;gap:1.6cqw;padding:0 5cqw 5cqw}
+.code .qr{width:33cqw;height:33cqw;border-radius:2.4cqw;padding:1.4cqw}
+.code span{font-size:2.9cqw;opacity:.7;direction:ltr}
+.scr.gg .card .code{background:transparent}
+.gg-row{display:flex;align-items:center;justify-content:space-between;margin:4cqw 5cqw 0;padding:3.6cqw 4cqw;border-radius:4cqw;background:#fff;font-size:3.8cqw;color:#1F1F1F;box-shadow:0 .4cqw 1.6cqw rgba(0,0,0,.06)}
+.gg-row b{font-weight:600}
+.ap-hint{margin:4cqw 5cqw 0;font-size:3.4cqw;color:rgba(255,255,255,.5);text-align:center}
+.demo-tag{position:absolute;bottom:3.6cqw;left:50%;translate:-50% 0;white-space:nowrap;font-size:3cqw;font-weight:600;padding:1cqw 3cqw;border-radius:99px;background:rgba(131,255,181,.14);color:var(--neon)}
+.scr.gg .demo-tag{background:rgba(23,50,35,.1);color:var(--forest)}
+.flip-note{text-align:center;font-size:13px;color:var(--mute);margin:14px 0 0}
+.back{position:absolute;inset:0;background:var(--forest);color:var(--paper);padding:5cqw;font-size:3.6cqw;line-height:1.6;opacity:0;pointer-events:none;transition:opacity .35s}
+.back h4{margin:0 0 2cqw;font-size:4.4cqw}
+.back ul{margin:0;padding-inline-start:4.4cqw}
+.card.flipped .back{opacity:1;pointer-events:auto}
+.fade{animation:fadeIn .45s var(--ease) both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* conversion */
+.cv{border-top:1px solid var(--line);padding:88px 0 96px;text-align:center}
+.cv h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,52px);line-height:1.35;margin:0}
+.cv p{font-size:clamp(16px,1.4vw,19px);font-weight:500;color:var(--mute);max-width:30em;margin:14px auto 0}
+.cv .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cv .btn{min-width:240px}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* responsive */
+@media (max-width:1020px){
+  .grid{grid-template-columns:minmax(0,1fr) 320px;gap:32px}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .top .wrap{height:56px}
+  .brand small{display:none}
+  .intro{padding:32px 0 18px}
+  .grid{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:40px}
+  .side{position:static;order:-1;margin:0 0 26px}
+  .main{display:contents}
+  .sels{order:-2}
+  .phone{max-width:min(272px,74vw)}
+  .prog{gap:8px}
+  .opt{padding:12px;gap:10px;flex-direction:column}
+  .opt .ic{width:36px;height:36px}
+  .opt b{font-size:16px}
+  .opt span{font-size:13.5px}
+  .dev{display:flex}
+  .dev button{flex:1;justify-content:center;padding:0 8px}
+  .step{padding:18px}
+  .btn{min-height:56px;width:100%}
+  .one{grid-template-columns:1fr;padding:18px}
+  .one .row .btn{min-height:52px}
+  .cv{padding:56px 0 64px}
+  .cv .btn{width:100%;min-width:0}
+}
+/* touch devices: direct links first, QR on request */
+.touch .qrbox{display:none}
+.touch .qrbox.show{display:flex}
+.qr-toggle{display:none;background:none;border:0;color:var(--mute);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px;align-self:center}
+.touch .qr-toggle{display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" aria-label="MAYYEZ">
+    <svg viewBox="0 0 120 100" aria-hidden="true"><rect x="8" y="8" width="104" height="64" rx="13" fill="#83FFB5"/><rect x="8" y="28" width="104" height="64" rx="13" fill="#173223" stroke="#2E5A41" stroke-width="2"/><rect x="80" y="44" width="6" height="13" rx="3" fill="#83FFB5"/><rect x="92" y="44" width="6" height="13" rx="3" fill="#83FFB5"/></svg>
+    <b data-t="brand">ميّز</b><small>MAYYEZ</small>
+  </a>
+  <div class="top-act"><button class="lang" id="lang" type="button" lang="en">English</button></div>
+</div></header>
+
+<main>
+<section class="intro"><div class="wrap">
+  <p class="kick"><i aria-hidden="true"></i><span data-t="kick"></span></p>
+  <h1 data-t="h1"></h1>
+  <p data-t="lead"></p>
+</div></section>
+
+<div class="wrap"><div class="grid">
+  <div class="main">
+    <div class="sels">
+      <div class="sel">
+        <span class="lbl" id="l-prog" data-t="chooseProg"></span>
+        <div class="prog" role="radiogroup" aria-labelledby="l-prog">
+          <button type="button" class="opt" role="radio" data-prog="points">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span>
+            <span><b data-t="pointsT"></b><span data-t="pointsD"></span></span>
+          </button>
+          <button type="button" class="opt" role="radio" data-prog="stamps">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg></span>
+            <span><b data-t="stampsT"></b><span data-t="stampsD"></span></span>
+          </button>
+        </div>
+      </div>
+      <div class="sel">
+        <span class="lbl" id="l-dev" data-t="chooseDev"></span>
+        <div class="dev" role="radiogroup" aria-labelledby="l-dev">
+          <button type="button" role="radio" data-dev="apple"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/></svg>Apple Wallet</button>
+          <button type="button" role="radio" data-dev="google"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="2.4"/></svg>Google Wallet</button>
+        </div>
+        <p class="detect" id="detect" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <article class="step" id="s-cust" aria-labelledby="h-cust">
+        <p class="no"><em>1</em><span data-t="s1k"></span></p>
+        <h2 id="h-cust" data-t="s1h"></h2>
+        <p class="d" data-t="s1d"></p>
+        <ol class="how" id="how-cust"></ol>
+        <div id="cust-qr"></div>
+        <div class="act" id="cust-act"></div>
+      </article>
+      <article class="step" id="s-merch" aria-labelledby="h-merch">
+        <p class="no"><em>2</em><span data-t="s2k"></span></p>
+        <h2 id="h-merch" data-t="s2h"></h2>
+        <p class="d" data-t="s2d"></p>
+        <ul class="how" id="how-merch"></ul>
+        <div id="merch-qr"></div>
+        <div class="act" id="merch-act"></div>
+      </article>
+    </div>
+
+    <section class="one" aria-labelledby="h-one">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
+      <div>
+        <h3 id="h-one" data-t="oneH"></h3>
+        <p data-t="oneP"></p>
+        <div class="row" id="one-row"></div>
+      </div>
+    </section>
+    <p class="priv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg><span id="priv"></span></p>
+  </div>
+
+  <aside class="side" aria-label="معاينة البطاقة" id="side">
+    <div class="phone"><div class="scr ap" id="scr"></div></div>
+    <p class="flip-note" data-t="flipNote"></p>
+  </aside>
+</div></div>
+
+<section class="cv" aria-labelledby="h-cv"><div class="wrap">
+  <h2 id="h-cv" data-t="cvH"></h2>
+  <p data-t="cvP"></p>
+  <div class="row" id="cv-row"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span data-t="foot1"></span><span data-t="foot2"></span></div></footer>
+
+<script>
+(function () {
+  var C = window.MAYYEZ_DEMO_CONFIG || {};
+  var T = {
+    ar: {
+      brand: 'ميّز', kick: 'تجربة حيّة ببطاقات حقيقية', h1: 'جرّب برنامج الولاء الرقمي بنفسك، من جهتين.',
+      lead: 'ضيف بطاقة حقيقية لمحفظة موبايلك كأنك زبون، وبعدها افتح واجهة التاجر وشوف شلون تنضاف النقاط أو الأختام.',
+      chooseProg: 'اختر نوع البرنامج', pointsT: 'النقاط', pointsD: 'الزبون يجمع نقاط ويا كل شراء ويستبدلها بمكافآت.',
+      stampsT: 'الأختام', stampsD: 'الزبون يجمع ختم بكل زيارة لحد ما تنفتح المكافأة.',
+      chooseDev: 'اختر المحفظة', detApple: 'اكتشفنا جهازك: <b>iPhone</b>. تگدر تغيّر يدوياً.', detGoogle: 'اكتشفنا جهازك: <b>Android</b>. تگدر تغيّر يدوياً.', detNone: 'اختر المحفظة اللي على موبايلك.',
+      s1k: 'الخطوة الأولى', s1h: 'جرّبها كزبون', s1d: 'سجّل ببطاقة تجريبية وضيفها لمحفظتك.',
+      s1a: 'امسح رمز QR بكاميرا موبايلك، أو اضغط الزر إذا فاتح من الموبايل.', s1b: 'كمّل التسجيل بصفحة التسجيل التجريبية.', s1c: 'ضيف البطاقة إلى {w}.',
+      addCta: 'أضف البطاقة إلى محفظتك', scanCust: 'امسح بكاميرا موبايلك', scanCustS: 'يفتح صفحة التسجيل الحقيقية',
+      s2k: 'الخطوة الثانية', s2h: 'جرّبها كصاحب عمل', s2d: 'افتح واجهة التاجر التجريبية وحدّث بطاقة الزبون.',
+      capScan: 'امسح بطاقة الزبون من محفظته.', capPhone: 'لگه الزبون برقم الهاتف اللي سجّل بيه.', capAddP: 'ضيف نقاط للزبون.', capAddS: 'ضيف ختم للزبون.', capRedeem: 'جرّب استبدال المكافأة.', capLive: 'شوف تحديث البطاقة أو الإشعار يوصل لمحفظتك.',
+      capNone: 'اتبع التعليمات داخل واجهة التاجر التجريبية لإضافة النقاط أو الأختام.',
+      merchCta: 'جرّب لوحة التاجر', scanMerch: 'امسح لفتح لوحة التاجر', scanMerchS: 'على جهاز ثاني أو نفس الموبايل',
+      na: 'هذا الرابط غير متوفر حالياً. راح يتفعّل قريباً.', showQr: 'اعرض رمز QR لجهاز ثاني', hideQr: 'إخفاء رمز QR',
+      oneH: 'عندك موبايل واحد؟', oneP: 'تگدر تجرّب الخدمة كاملة من نفس الموبايل. أضف البطاقة لمحفظتك، وبعدها افتح واجهة التاجر واستخدم رقم الهاتف اللي سجلت بيه لإضافة النقاط أو الأختام، إذا كانت هذه الخاصية متاحة.',
+      oneCust: 'افتح بطاقة الزبون', oneMerch: 'افتح واجهة التاجر',
+      priv: 'هذي الصفحة ما تجمع ولا تخزن أي معلومات شخصية. التسجيل والبيانات تتم بالكامل داخل بيئة التجربة لدى مزوّد الخدمة.',
+      privIso: ' كل زائر يحصل على جلسة تجريبية خاصة بيه.', privExp: ' الجلسة تنتهي تلقائياً بعد {h} ساعة.',
+      flipNote: 'معاينة توضيحية. اضغط البطاقة لتشوف التفاصيل.',
+      biz: 'مقهى الركن', member: 'العضو', memberV: 'سارة الأمين', reward: 'المكافأة', rewardP: 'مشروب مجاني', rewardS: 'قهوة مجانية',
+      points: 'النقاط', pts: 'نقطة', next: 'باقي للمكافأة', nextPv: '80 نقطة', stamps: 'الأختام', of: 'من', nextSv: '3 أختام',
+      demoTag: 'بطاقة تجريبية', done: 'تم', wallet: 'Wallet', gwallet: 'Google Wallet', gRow: 'بطاقة ولاء', gOpen: 'التفاصيل',
+      backH: 'شلون تشتغل البطاقة؟', backP: ['اعرض البطاقة عند الدفع.', 'التاجر يمسحها أو يدور على رقمك.', 'تتحدّث النقاط أو الأختام بمحفظتك.'], backS: ['اعرض البطاقة بكل زيارة.', 'كل زيارة تنطيك ختم.', 'الختم العاشر يفتح مكافأتك.'],
+      cvH: 'جرّبتها؟ تخيّلها باسم مشروعك.', cvP: 'بطاقات رقمية بهوية مشروعك، تكافئ بيها زبائنك وتشجعهم يرجعون إلك.',
+      cv1: 'أطلق برنامج الولاء الخاص بمشروعك', cv2: 'احجز عرضاً توضيحياً',
+      foot1: '© 2026 ميّز. جميع الحقوق محفوظة.', foot2: 'البطاقة بالمعاينة مثال توضيحي، والبطاقات الحقيقية تنضاف عبر روابط التجربة.',
+      lang: 'English', wApple: 'Apple Wallet', wGoogle: 'Google Wallet'
+    },
+    en: {
+      brand: 'MAYYEZ', kick: 'Live demo with real wallet cards', h1: 'Try a digital loyalty programme from both sides.',
+      lead: 'Add a real card to your phone’s wallet as a customer, then open the merchant interface and see points or stamps being added.',
+      chooseProg: 'Choose a programme', pointsT: 'Points', pointsD: 'Customers earn points with every purchase and redeem them for rewards.',
+      stampsT: 'Stamps', stampsD: 'Customers collect a stamp on each visit until a reward unlocks.',
+      chooseDev: 'Choose a wallet', detApple: 'We detected an <b>iPhone</b>. You can switch manually.', detGoogle: 'We detected an <b>Android</b> phone. You can switch manually.', detNone: 'Choose the wallet on your phone.',
+      s1k: 'Step one', s1h: 'Try it as a customer', s1d: 'Register with a test card and add it to your wallet.',
+      s1a: 'Scan the QR code with your phone camera, or tap the button if you are on your phone.', s1b: 'Complete registration on the test sign-up page.', s1c: 'Add the card to {w}.',
+      addCta: 'Add the card to your wallet', scanCust: 'Scan with your phone camera', scanCustS: 'Opens the real sign-up page',
+      s2k: 'Step two', s2h: 'Try it as a business owner', s2d: 'Open the test merchant interface and update the customer’s card.',
+      capScan: 'Scan the customer’s wallet card.', capPhone: 'Find the customer by the phone number they registered with.', capAddP: 'Add points for the customer.', capAddS: 'Add a stamp for the customer.', capRedeem: 'Test redeeming a reward.', capLive: 'See the card update or notification arrive in your wallet.',
+      capNone: 'Follow the instructions inside the test merchant interface to add points or stamps.',
+      merchCta: 'Try the merchant dashboard', scanMerch: 'Scan to open the merchant dashboard', scanMerchS: 'On a second device or the same phone',
+      na: 'This link is not available yet. It will be enabled soon.', showQr: 'Show QR for another device', hideQr: 'Hide QR code',
+      oneH: 'Only have one phone?', oneP: 'You can try the whole experience on the same phone. Add the card to your wallet, then open the merchant interface and use the phone number you registered with to add points or stamps, where this feature is available.',
+      oneCust: 'Open the customer card', oneMerch: 'Open the merchant interface',
+      priv: 'This page does not collect or store any personal information. Registration and data are handled entirely inside the provider’s demo environment.',
+      privIso: ' Each visitor gets a private test session.', privExp: ' Sessions expire automatically after {h} hours.',
+      flipNote: 'Illustrative preview. Tap the card for details.',
+      biz: 'Al Rukn Café', member: 'Member', memberV: 'Sara Al-Amin', reward: 'Reward', rewardP: 'Free drink', rewardS: 'Free coffee',
+      points: 'Points', pts: 'pts', next: 'To next reward', nextPv: '80 points', stamps: 'Stamps', of: 'of', nextSv: '3 stamps',
+      demoTag: 'Demo card', done: 'Done', wallet: 'Wallet', gwallet: 'Google Wallet', gRow: 'Loyalty card', gOpen: 'Details',
+      backH: 'How the card works', backP: ['Show the card when you pay.', 'The merchant scans it or looks up your number.', 'Your points update in your wallet.'], backS: ['Show the card on every visit.', 'Each visit earns a stamp.', 'The tenth stamp unlocks your reward.'],
+      cvH: 'Tried it? Picture it with your brand.', cvP: 'Digital cards in your brand’s identity that reward your customers and bring them back.',
+      cv1: 'Launch your loyalty programme', cv2: 'Book a demo',
+      foot1: '© 2026 MAYYEZ. All rights reserved.', foot2: 'The previewed card is illustrative; real cards are added through the demo links.',
+      lang: 'العربية', wApple: 'Apple Wallet', wGoogle: 'Google Wallet'
+    }
+  };
+
+  var ua = navigator.userAgent || '', isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), isAndroid = /Android/i.test(ua);
+  var touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (touch) document.documentElement.classList.add('touch');
+  var S = { lang: 'ar', prog: 'points', dev: isAndroid ? 'google' : 'apple', detected: isIOS ? 'apple' : (isAndroid ? 'google' : null), qr: { cust: false, merch: false }, flipped: false };
+  try { var saved = JSON.parse(localStorage.getItem('mayyez-demo') || '{}'); if (saved.lang) S.lang = saved.lang; if (saved.prog) S.prog = saved.prog; } catch (e) {}
+
+  function t(k) { return T[S.lang][k]; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function valid(u) { return typeof u === 'string' && /^https?:\/\//i.test(u.trim()); }
+  function custUrl() { var p = S.prog.toUpperCase(), d = S.dev === 'apple' ? 'APPLE' : 'GOOGLE'; var u = C[p + '_' + d + '_URL']; if (!valid(u)) u = C[p + '_SHARED_URL']; return valid(u) ? u.trim() : ''; }
+  function merchUrl() { var u = C[S.prog.toUpperCase() + '_MERCHANT_URL']; return valid(u) ? u.trim() : ''; }
+  function save() { try { localStorage.setItem('mayyez-demo', JSON.stringify({ lang: S.lang, prog: S.prog })); } catch (e) {} }
+  var I = {
+    wallet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></svg>',
+    store: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9v11h16V9"/><path d="M4 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3"/></svg>',
+    ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-3-6-3-6-.5S12 8 12 8zm0 0c2-3 6-3 6-.5S12 8 12 8z"/></svg>'
+  };
+
+  function link(url, cls, label, icon) {
+    if (!url) return '<a class="btn ' + cls + '" aria-disabled="true" role="link" tabindex="-1">' + icon + '<span>' + esc(label) + '</span></a>';
+    return '<a class="btn ' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + icon + '<span>' + esc(label) + '</span>' + I.ext + '<span class="sr">' + (S.lang === 'ar' ? '(يفتح بنافذة جديدة)' : '(opens in a new tab)') + '</span></a>';
+  }
+  function qrBlock(url, key, title, sub) {
+    if (!url) return '<p class="na">' + I.warn + '<span>' + esc(t('na')) + '</span></p>';
+    var svg = ''; try { svg = MayyezQR.svg(url, { label: title, border: 3 }); } catch (e) { return '<p class="na">' + I.warn + '<span>' + esc(t('na')) + '</span></p>'; }
+    return '<div class="qrbox' + (S.qr[key] ? ' show' : '') + '"><div class="qr">' + svg + '</div><p><b>' + esc(title) + '</b>' + esc(sub) + '</p></div>' +
+      '<button type="button" class="qr-toggle" data-qr="' + key + '">' + esc(S.qr[key] ? t('hideQr') : t('showQr')) + '</button>';
+  }
+  function badge() {
+    var k = (S.dev === 'apple' ? 'APPLE' : 'GOOGLE') + '_BADGE_' + S.lang.toUpperCase(); return valid(C[k]) ? C[k].trim() : '';
+  }
+
+  function renderCard() {
+    var ap = S.dev === 'apple', pts = S.prog === 'points', scr = document.getElementById('scr');
+    scr.className = 'scr ' + (ap ? 'ap' : 'gg');
+    var head = '<div class="c-h"><div class="c-logo"><u>' + (S.lang === 'ar' ? 'ر' : 'R') + '</u><span>' + esc(t('biz')) + '</span></div>' +
+      '<div class="c-hv"><small>ID</small><b style="direction:ltr">0001</b></div></div>';
+    var strip;
+    if (pts) strip = '<div class="strip"><div class="big">320<small>' + esc(t('pts')) + '</small></div><div class="bar"><i style="width:80%"></i></div></div>';
+    else { var st = ''; for (var i = 0; i < 10; i++) st += i < 7 ? '<i class="on" style="transition-delay:' + (i * 40) + 'ms">' + I.check + '</i>' : (i === 9 ? '<i class="gift">' + I.gift + '</i>' : '<i></i>'); strip = '<div class="strip"><div class="stamps">' + st + '</div></div>'; }
+    var fields = '<div class="fields"><div><small>' + esc(t('member')) + '</small><b>' + esc(t('memberV')) + '</b></div><div><small>' + esc(t('next')) + '</small><b>' + esc(pts ? t('nextPv') : t('nextSv')) + '</b></div>' +
+      '<div><small>' + esc(t('reward')) + '</small><b>' + esc(pts ? t('rewardP') : t('rewardS')) + '</b></div><div><small>ID</small><b style="direction:ltr">0001</b></div></div>';
+    var code = '<div class="code"><div class="qr">' + MayyezQR.svg('MAYYEZ-DEMO-MEMBER-0001', { border: 1, label: 'Member code' }) + '</div><span>MAYYEZ-DEMO-0001</span></div>';
+    var back = '<div class="back"><h4>' + esc(t('backH')) + '</h4><ul>' + (pts ? t('backP') : t('backS')).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    var card = '<div class="card fade' + (S.flipped ? ' flipped' : '') + '" id="card" role="button" tabindex="0" aria-pressed="' + S.flipped + '" aria-label="' + esc(t('flipNote')) + '">' + head + strip + fields + code + back + '</div>';
+    var bar = ap ? '<div class="wbar"><b>' + esc(t('done')) + '</b><i>···</i></div>'
+                 : '<div class="wbar"><i>✕</i><b>' + esc(t('gwallet')) + '</b><i>⋮</i></div>';
+    var extra = ap ? '' : '<div class="gg-row"><b>' + esc(t('gRow')) + '</b><span>' + esc(t('gOpen')) + ' ›</span></div>';
+    scr.innerHTML = '<div class="sb"><span>9:41</span><i><span></span></i></div>' + bar + card + extra + '<span class="demo-tag">' + esc(t('demoTag')) + '</span>';
+    var c = document.getElementById('card');
+    function flip() { S.flipped = !S.flipped; c.classList.toggle('flipped', S.flipped); c.setAttribute('aria-pressed', S.flipped); }
+    c.addEventListener('click', flip);
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  }
+
+  function render() {
+    var L = S.lang, root = document.documentElement;
+    root.lang = L; root.dir = L === 'ar' ? 'rtl' : 'ltr';
+    document.title = L === 'ar' ? 'MAYYEZ | ميّز — تجربة حيّة' : 'MAYYEZ | ميّز — Live demo';
+    document.querySelectorAll('[data-t]').forEach(function (el) { var v = t(el.getAttribute('data-t')); if (typeof v === 'string') el.textContent = v; });
+    var lb = document.getElementById('lang'); lb.textContent = t('lang'); lb.lang = L === 'ar' ? 'en' : 'ar';
+    document.getElementById('side').setAttribute('aria-label', L === 'ar' ? 'معاينة البطاقة' : 'Card preview');
+    document.querySelectorAll('[data-prog]').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.prog === S.prog); b.tabIndex = b.dataset.prog === S.prog ? 0 : -1; });
+    document.querySelectorAll('[data-dev]').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.dev === S.dev); b.tabIndex = b.dataset.dev === S.dev ? 0 : -1; });
+    document.getElementById('detect').innerHTML = S.detected ? t(S.detected === 'apple' ? 'detApple' : 'detGoogle') : t('detNone');
+
+    var wName = S.dev === 'apple' ? t('wApple') : t('wGoogle'), cu = custUrl(), mu = merchUrl(), pts = S.prog === 'points';
+    document.getElementById('how-cust').innerHTML = [t('s1a'), t('s1b'), t('s1c').replace('{w}', wName)].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var caps = [];
+    if (C.MERCHANT_CAN_SCAN) caps.push(t('capScan'));
+    if (C.MERCHANT_PHONE_LOOKUP) caps.push(t('capPhone'));
+    if (caps.length) caps.push(pts ? t('capAddP') : t('capAddS'));
+    if (C.MERCHANT_CAN_REDEEM) caps.push(t('capRedeem'));
+    if (C.WALLET_LIVE_UPDATES) caps.push(t('capLive'));
+    if (!caps.length) caps = [t('capNone')];
+    document.getElementById('how-merch').innerHTML = caps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+
+    document.getElementById('cust-qr').innerHTML = qrBlock(cu, 'cust', t('scanCust'), t('scanCustS'));
+    document.getElementById('merch-qr').innerHTML = qrBlock(mu, 'merch', t('scanMerch'), t('scanMerchS'));
+    var bd = badge();
+    document.getElementById('cust-act').innerHTML = (cu && bd)
+      ? '<a class="badge" href="' + esc(cu) + '" target="_blank" rel="noopener noreferrer"><img src="' + esc(bd) + '" alt="' + esc(t('addCta') + ' — ' + wName) + '"></a>'
+      : link(cu, 'btn-p', t('addCta'), I.wallet) + '<span class="note">' + esc(wName) + '</span>';
+    document.getElementById('merch-act').innerHTML = link(mu, 'btn-g', t('merchCta'), I.store);
+    document.getElementById('one-row').innerHTML = link(cu, 'btn-p', t('oneCust'), I.wallet) + link(mu, 'btn-g', t('oneMerch'), I.store);
+
+    var pv = t('priv'); if (C.ISOLATED_SESSIONS) { pv += t('privIso'); if (C.SESSION_EXPIRY_HOURS > 0) pv += t('privExp').replace('{h}', C.SESSION_EXPIRY_HOURS); }
+    document.getElementById('priv').textContent = pv;
+    document.getElementById('cv-row').innerHTML = link(valid(C.LAUNCH_URL) ? C.LAUNCH_URL.trim() : '', 'btn-p', t('cv1'), '') + link(valid(C.BOOK_DEMO_URL) ? C.BOOK_DEMO_URL.trim() : '', 'btn-g', t('cv2'), '');
+    renderCard();
+  }
+
+  function radios(sel, key) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(sel));
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () { if (S[key] === b.dataset[key]) return; S[key] = b.dataset[key]; S.flipped = false; save(); render(); });
+      b.addEventListener('keydown', function (e) {
+        var rtl = document.documentElement.dir === 'rtl', d = 0;
+        if (e.key === 'ArrowDown' || e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) d = 1;
+        if (e.key === 'ArrowUp' || e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) d = -1;
+        if (!d) return; e.preventDefault(); var n = btns[(i + d + btns.length) % btns.length]; n.click(); n.focus();
+      });
+    });
+  }
+  radios('[data-prog]', 'prog'); radios('[data-dev]', 'dev');
+  document.getElementById('lang').addEventListener('click', function () { S.lang = S.lang === 'ar' ? 'en' : 'ar'; save(); render(); });
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-qr]'); if (!b) return; S.qr[b.dataset.qr] = !S.qr[b.dataset.qr]; render(); });
+  render();
+})();
+</script>
+</body>
+</html>
