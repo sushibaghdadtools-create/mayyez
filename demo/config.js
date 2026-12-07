@@ -18,6 +18,8 @@ window.MAYYEZ_DEMO_CONFIG = {
   STAMPS_SHARED_URL: "https://loyalty.oppairaq.com/enrollment?merchant_uuid=0f5d8c49-0891-46c8-9eb3-830721c46669",
   STAMPS_MERCHANT_URL: "https://loyalty.oppairaq.com/merchant/s/0f5d8c49-0891-46c8-9eb3-830721c46669/",
 
+  MERCHANT_PIN: "1234",   // PIN shown to visitors for the test merchant scanner ("" to hide)
+
   /* ---------- What the provider's test environment really supports ----------
      Set to true ONLY when the external platform genuinely does it.
      The page never claims a capability that is set to false. */

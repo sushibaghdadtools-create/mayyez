@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
 .kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--neon);margin:0 0 14px}
 .kick i{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px rgba(0,214,126,.18);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(0,214,126,0)}}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.4vw,56px);line-height:1.3;margin:0;max-width:16em}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.4vw,56px);line-height:1.55;margin:0;max-width:16em}
 .intro p{font-size:clamp(16px,1.4vw,19px);font-weight:500;color:var(--mute);margin:14px 0 0;max-width:36em}
 
 /* layout */
@@ -75,8 +75,10 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.4vw,56px);l
 .step{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--panel);display:flex;flex-direction:column}
 .step .no{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--neon);margin:0 0 8px}
 .step .no em{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--neon);color:var(--midnight);font-weight:700;font-size:13px}
-.step h2{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.45;margin:0}
+.step h2{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.6;margin:0}
 .step p.d{font-size:15px;color:var(--mute);margin:6px 0 0}
+.pin{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:rgba(131,255,181,.08);border:1px solid rgba(131,255,181,.3);font-size:14.5px}
+.pin b{font-size:20px;font-weight:700;letter-spacing:.2em;color:var(--neon);font-variant-numeric:tabular-nums}
 .how{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:14.5px}
 .how li{display:flex;gap:10px;align-items:flex-start}
 .how li::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--emerald);margin-top:.7em}
@@ -174,7 +176,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.4vw,56px);l
 
 /* conversion */
 .cv{border-top:1px solid var(--line);padding:88px 0 96px;text-align:center}
-.cv h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,52px);line-height:1.35;margin:0}
+.cv h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,52px);line-height:1.6;margin:0}
 .cv p{font-size:clamp(16px,1.4vw,19px);font-weight:500;color:var(--mute);max-width:30em;margin:14px auto 0}
 .cv .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
 .cv .btn{min-width:240px}
@@ -222,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header class="top"><div class="wrap">
   <a class="brand" href="#" aria-label="MAYYEZ">
     <svg viewBox="0 0 120 100" aria-hidden="true"><rect x="8" y="8" width="104" height="64" rx="13" fill="#83FFB5"/><rect x="8" y="28" width="104" height="64" rx="13" fill="#173223" stroke="#2E5A41" stroke-width="2"/><rect x="80" y="44" width="6" height="13" rx="3" fill="#83FFB5"/><rect x="92" y="44" width="6" height="13" rx="3" fill="#83FFB5"/></svg>
-    <b data-t="brand">ميّز</b><small>MAYYEZ</small>
+    <b data-t="brand">ميّــــز</b><small>MAYYEZ</small>
   </a>
   <div class="top-act"><button class="lang" id="lang" type="button" lang="en">English</button></div>
 </div></header>
@@ -240,13 +242,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="sel">
         <span class="lbl" id="l-prog" data-t="chooseProg"></span>
         <div class="prog" role="radiogroup" aria-labelledby="l-prog">
-          <button type="button" class="opt" role="radio" data-prog="points">
-            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span>
-            <span><b data-t="pointsT"></b><span data-t="pointsD"></span></span>
-          </button>
           <button type="button" class="opt" role="radio" data-prog="stamps">
             <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg></span>
             <span><b data-t="stampsT"></b><span data-t="stampsD"></span></span>
+          </button>
+          <button type="button" class="opt" role="radio" data-prog="points">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span>
+            <span><b data-t="pointsT"></b><span data-t="pointsD"></span></span>
           </button>
         </div>
       </div>
@@ -273,21 +275,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <p class="no"><em>2</em><span data-t="s2k"></span></p>
         <h2 id="h-merch" data-t="s2h"></h2>
         <p class="d" data-t="s2d"></p>
+        <p class="pin" id="pin" hidden><span data-t="pinL"></span><b dir="ltr" id="pin-v"></b></p>
         <ul class="how" id="how-merch"></ul>
         <div id="merch-qr"></div>
         <div class="act" id="merch-act"></div>
       </article>
     </div>
 
-    <section class="one" aria-labelledby="h-one">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
-      <div>
-        <h3 id="h-one" data-t="oneH"></h3>
-        <p data-t="oneP"></p>
-        <div class="row" id="one-row"></div>
-      </div>
-    </section>
-    <p class="priv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg><span id="priv"></span></p>
   </div>
 
   <aside class="side" aria-label="معاينة البطاقة" id="side">
@@ -309,7 +303,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   var C = window.MAYYEZ_DEMO_CONFIG || {};
   var T = {
     ar: {
-      brand: 'ميّز', kick: 'تجربة حيّة ببطاقات حقيقية', h1: 'جرّب برنامج الولاء الرقمي بنفسك، من جهتين.',
+      brand: 'ميّــــز', kick: 'تجربة حيّة ببطاقات حقيقية', h1: 'جرّب برنامج الولاء الرقمي بنفسك، من جهتين.',
       lead: 'ضيف بطاقة حقيقية لمحفظة موبايلك كأنك زبون، وبعدها افتح واجهة التاجر وشوف شلون تنضاف النقاط أو الأختام.',
       chooseProg: 'اختر نوع البرنامج', pointsT: 'النقاط', pointsD: 'الزبون يجمع نقاط ويا كل شراء ويستبدلها بمكافآت.',
       stampsT: 'الأختام', stampsD: 'الزبون يجمع ختم بكل زيارة لحد ما تنفتح المكافأة.',
@@ -320,7 +314,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       s2k: 'الخطوة الثانية', s2h: 'جرّبها كصاحب عمل', s2d: 'افتح واجهة التاجر التجريبية وحدّث بطاقة الزبون.',
       capScan: 'امسح بطاقة الزبون من محفظته.', capPhone: 'لگه الزبون برقم الهاتف اللي سجّل بيه.', capAddP: 'ضيف نقاط للزبون.', capAddS: 'ضيف ختم للزبون.', capRedeem: 'جرّب استبدال المكافأة.', capLive: 'شوف تحديث البطاقة أو الإشعار يوصل لمحفظتك.',
       capNone: 'اتبع التعليمات داخل واجهة التاجر التجريبية لإضافة النقاط أو الأختام.',
-      merchCta: 'جرّب لوحة التاجر', scanMerch: 'امسح لفتح لوحة التاجر', scanMerchS: 'على جهاز ثاني أو نفس الموبايل',
+      merchCta: 'جرّب لوحة التاجر', pinL: 'رمز الدخول لماسح التاجر التجريبي:', scanMerch: 'امسح لفتح لوحة التاجر', scanMerchS: 'على جهاز ثاني أو نفس الموبايل',
       na: 'هذا الرابط غير متوفر حالياً. راح يتفعّل قريباً.', showQr: 'اعرض رمز QR لجهاز ثاني', hideQr: 'إخفاء رمز QR',
       oneH: 'عندك موبايل واحد؟', oneP: 'تگدر تجرّب الخدمة كاملة من نفس الموبايل. أضف البطاقة لمحفظتك، وبعدها افتح واجهة التاجر واستخدم رقم الهاتف اللي سجلت بيه لإضافة النقاط أو الأختام، إذا كانت هذه الخاصية متاحة.',
       oneCust: 'افتح بطاقة الزبون', oneMerch: 'افتح واجهة التاجر',
@@ -333,7 +327,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       backH: 'شلون تشتغل البطاقة؟', backP: ['اعرض البطاقة عند الدفع.', 'التاجر يمسحها أو يدور على رقمك.', 'تتحدّث النقاط أو الأختام بمحفظتك.'], backS: ['اعرض البطاقة بكل زيارة.', 'كل زيارة تنطيك ختم.', 'الختم العاشر يفتح مكافأتك.'],
       cvH: 'جرّبتها؟ تخيّلها باسم مشروعك.', cvP: 'بطاقات رقمية بهوية مشروعك، تكافئ بيها زبائنك وتشجعهم يرجعون إلك.',
       cv1: 'أطلق برنامج الولاء الخاص بمشروعك', cv2: 'احجز عرضاً توضيحياً',
-      foot1: '© 2026 ميّز. جميع الحقوق محفوظة.', foot2: 'البطاقة بالمعاينة مثال توضيحي، والبطاقات الحقيقية تنضاف عبر روابط التجربة.',
+      foot1: '© 2026 ميّــــز. جميع الحقوق محفوظة.', foot2: 'البطاقة بالمعاينة مثال توضيحي، والبطاقات الحقيقية تنضاف عبر روابط التجربة.',
       lang: 'English', wApple: 'Apple Wallet', wGoogle: 'Google Wallet'
     },
     en: {
@@ -348,7 +342,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       s2k: 'Step two', s2h: 'Try it as a business owner', s2d: 'Open the test merchant interface and update the customer’s card.',
       capScan: 'Scan the customer’s wallet card.', capPhone: 'Find the customer by the phone number they registered with.', capAddP: 'Add points for the customer.', capAddS: 'Add a stamp for the customer.', capRedeem: 'Test redeeming a reward.', capLive: 'See the card update or notification arrive in your wallet.',
       capNone: 'Follow the instructions inside the test merchant interface to add points or stamps.',
-      merchCta: 'Try the merchant dashboard', scanMerch: 'Scan to open the merchant dashboard', scanMerchS: 'On a second device or the same phone',
+      merchCta: 'Try the merchant dashboard', pinL: 'PIN for the test merchant scanner:', scanMerch: 'Scan to open the merchant dashboard', scanMerchS: 'On a second device or the same phone',
       na: 'This link is not available yet. It will be enabled soon.', showQr: 'Show QR for another device', hideQr: 'Hide QR code',
       oneH: 'Only have one phone?', oneP: 'You can try the whole experience on the same phone. Add the card to your wallet, then open the merchant interface and use the phone number you registered with to add points or stamps, where this feature is available.',
       oneCust: 'Open the customer card', oneMerch: 'Open the merchant interface',
@@ -369,7 +363,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   var ua = navigator.userAgent || '', isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), isAndroid = /Android/i.test(ua);
   var touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   if (touch) document.documentElement.classList.add('touch');
-  var S = { lang: 'ar', prog: 'points', dev: isAndroid ? 'google' : 'apple', detected: isIOS ? 'apple' : (isAndroid ? 'google' : null), qr: { cust: false, merch: false }, flipped: false };
+  var S = { lang: 'ar', prog: 'stamps', dev: isAndroid ? 'google' : 'apple', detected: isIOS ? 'apple' : (isAndroid ? 'google' : null), qr: { cust: false, merch: false }, flipped: false };
   try { var saved = JSON.parse(localStorage.getItem('mayyez-demo') || '{}'); if (saved.lang) S.lang = saved.lang; if (saved.prog) S.prog = saved.prog; } catch (e) {}
 
   function t(k) { return T[S.lang][k]; }
@@ -427,7 +421,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   function render() {
     var L = S.lang, root = document.documentElement;
     root.lang = L; root.dir = L === 'ar' ? 'rtl' : 'ltr';
-    document.title = L === 'ar' ? 'MAYYEZ | ميّز — تجربة حيّة' : 'MAYYEZ | ميّز — Live demo';
+    document.title = L === 'ar' ? 'MAYYEZ | ميّــــز — تجربة حيّة' : 'MAYYEZ | ميّــــز — Live demo';
     document.querySelectorAll('[data-t]').forEach(function (el) { var v = t(el.getAttribute('data-t')); if (typeof v === 'string') el.textContent = v; });
     var lb = document.getElementById('lang'); lb.textContent = t('lang'); lb.lang = L === 'ar' ? 'en' : 'ar';
     document.getElementById('side').setAttribute('aria-label', L === 'ar' ? 'معاينة البطاقة' : 'Card preview');
@@ -444,6 +438,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     if (C.MERCHANT_CAN_REDEEM) caps.push(t('capRedeem'));
     if (C.WALLET_LIVE_UPDATES) caps.push(t('capLive'));
     if (!caps.length) caps = [t('capNone')];
+    var pinEl = document.getElementById('pin'); pinEl.hidden = !C.MERCHANT_PIN; document.getElementById('pin-v').textContent = String(C.MERCHANT_PIN || '');
     document.getElementById('how-merch').innerHTML = caps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
 
     document.getElementById('cust-qr').innerHTML = qrBlock(cu, 'cust', t('scanCust'), t('scanCustS'));
@@ -453,10 +448,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       ? '<a class="badge" href="' + esc(cu) + '" target="_blank" rel="noopener noreferrer"><img src="' + esc(bd) + '" alt="' + esc(t('addCta') + ' — ' + wName) + '"></a>'
       : link(cu, 'btn-p', t('addCta'), I.wallet) + '<span class="note">' + esc(wName) + '</span>';
     document.getElementById('merch-act').innerHTML = link(mu, 'btn-g', t('merchCta'), I.store);
-    document.getElementById('one-row').innerHTML = link(cu, 'btn-p', t('oneCust'), I.wallet) + link(mu, 'btn-g', t('oneMerch'), I.store);
 
-    var pv = t('priv'); if (C.ISOLATED_SESSIONS) { pv += t('privIso'); if (C.SESSION_EXPIRY_HOURS > 0) pv += t('privExp').replace('{h}', C.SESSION_EXPIRY_HOURS); }
-    document.getElementById('priv').textContent = pv;
     document.getElementById('cv-row').innerHTML = link(valid(C.LAUNCH_URL) ? C.LAUNCH_URL.trim() : '', 'btn-p', t('cv1'), '') + link(valid(C.BOOK_DEMO_URL) ? C.BOOK_DEMO_URL.trim() : '', 'btn-g', t('cv2'), '');
     renderCard();
   }

@@ -12,7 +12,7 @@ Static website for MAYYEZ, ready for GitHub Pages or any static host. No build s
 | `demo/index.html` | Standalone live demo page. |
 
 `support.js` is the page runtime (includes React 18, MIT). Keep it next to the HTML files.
-`assets/` holds the Kufam fonts, the hero photo and the logo image.
+`assets/` holds the Kufam fonts and the hero photo.
 
 ## Publish on GitHub Pages
 
@@ -24,6 +24,10 @@ Open the pages through a web server, not by double-clicking the files: browsers 
 
 ## Editing links
 
-- **Homepage live demo:** in `index.html` and `mobile.html`, search for `dmCfg()`. It holds the Points and Stamps sign-up and merchant links and the capability switches.
+- **Homepage live demo:** in `index.html` and `mobile.html`, search for `dmCfg()`. It holds the Points and Stamps sign-up and merchant links, the merchant PIN and the capability switches.
 - **Standalone demo:** edit `demo/config.js`.
 - **WhatsApp number:** search for `"whatsapp":{"editor":"text","default":"9647866500095"}` in each HTML file.
+
+## Brand files
+
+`brand/` holds the MAYYEZ logo and wordmark PNGs, including square versions for round profile pictures.

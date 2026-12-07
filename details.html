@@ -14,11 +14,11 @@
 <style>
 body{margin:0;background:#061E16}
 a{color:#9BDAAB}a:hover{color:#F1F8F1}
-.carti{--ink:#061E16;--paper:#F1F8F1;--green:#00D67E;--mint:#9BDAAB;--deep:#173223;--mute:rgba(241,248,241,.68);--line:rgba(241,248,241,.1);--notch:#061E16;--forest:#173223;--neon:#83FFB5;--emerald:#00D67E;background:var(--ink);color:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-.carti *,.carti *::before,.carti *::after{box-sizing:border-box}
-.carti h1,.carti h2,.carti h3,.carti p,.carti ol,.carti ul{margin:0;padding:0}
-.carti ol,.carti ul{list-style:none}
-.carti :focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:12px}
+.mz{--ink:#061E16;--paper:#F1F8F1;--green:#00D67E;--mint:#9BDAAB;--deep:#173223;--mute:rgba(241,248,241,.68);--line:rgba(241,248,241,.1);--notch:#061E16;--forest:#173223;--neon:#83FFB5;--emerald:#00D67E;background:var(--ink);color:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.mz *,.mz *::before,.mz *::after{box-sizing:border-box}
+.mz h1,.mz h2,.mz h3,.mz p,.mz ol,.mz ul{margin:0;padding:0}
+.mz ol,.mz ul{list-style:none}
+.mz :focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:12px}
 .sec-light :focus-visible{outline-color:var(--deep)!important}
 .wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 32px}
 .sec{padding:140px 0;position:relative}
@@ -566,9 +566,9 @@ a{color:#9BDAAB}a:hover{color:#F1F8F1}
 .cl-item:nth-child(2) .cl-card .pass{transform:rotateX(7deg) rotateY(7deg);animation-delay:1.5s}
 .cl-card:hover .pass{transform:none}
 .cl-logo{display:block;width:auto;height:10cqw}
-.cl-logo.hm{height:15cqw;margin:-3cqw 0 -2cqw}
-.cl-sls .pl{color:#E5191C;opacity:1}
-.cl-hm .pl{color:#B8661A;opacity:1}
+.cl-logo.gym{height:15cqw;margin:-3cqw 0 -2cqw}
+.cl-shop .pl{color:#E5191C;opacity:1}
+.cl-gym .pl{color:#B8661A;opacity:1}
 .cl-cap{margin-top:26px}
 .cl-n{font-family:'Kufam','Manrope','IBM Plex Sans Arabic',sans-serif;font-size:22px;font-weight:700}
 .cl-k{color:var(--mute);margin-top:4px!important}
@@ -601,7 +601,7 @@ a{color:#9BDAAB}a:hover{color:#F1F8F1}
 
 .cl-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
 .cl-logo.sb{height:12cqw;margin:-1cqw 0}
-.cl-sb .pl{color:#C41A21;opacity:1}
+.cl-cafe .pl{color:#C41A21;opacity:1}
 .cl-item:nth-child(3) .cl-card .pass{animation-delay:3s}
 @media(max-width:1100px){.cl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){.cl-grid{grid-template-columns:minmax(0,1fr);gap:44px}}
@@ -1322,7 +1322,7 @@ button.app{cursor:pointer}
 .ph-ctl-row{flex-wrap:wrap;justify-content:center;max-width:100%}
 }
 @media (prefers-reduced-motion: reduce){.bd-line,.bd-ctl{display:none}.bd-all{display:block}}
-@media (prefers-reduced-motion: reduce){.carti *,.carti *::before,.carti *::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}}
+@media (prefers-reduced-motion: reduce){.mz *,.mz *::before,.mz *::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}}
 
 
 /* internet-off hero state */
@@ -1394,11 +1394,14 @@ button.app{cursor:pointer}
 .web-p .gen-ic.web-logo{width:56px;height:56px;padding:12px;border-radius:16px;background:#F5EEE6;box-sizing:border-box}
 .pass-logo .pass-mono{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;font-weight:800;font-size:15px;margin-inline-end:8px;flex:none}
 .pass-logo{display:inline-flex;align-items:center;font-weight:700}
+/* headings: more generous line spacing */
+.mz h1,.mz h2,.mz h3,.mz .h2,.mz .dm-h,.mz .dm-st,.mz .dm-cvh,.mz .qz-h,.mz .qz-q,.mz .qz-t,.mz .ct-h,.mz .ct-fh,.mz .tx-h,.mz .hero-h2,.mz .fin-h{line-height:1.6!important}
+.mz .hz .hl,.mz .hz-copy .hl,.mz .hl{line-height:1.45!important}
 </style>
 </helmet>
-<div class="carti" id="top" dir="{{ dir }}" lang="{{ lang }}" style="font-family: {{ font }}">
+<div class="mz" id="top" dir="{{ dir }}" lang="{{ lang }}" style="font-family: {{ font }}">
 
-<header class="dt-top"><div class="wrap dt-in"><svg class="brand-logo brand-sym" viewBox="0 0 120 100" role="img" aria-label="Mayyez"><rect x="8" y="8" width="104" height="64" rx="13" fill="#83FFB5"></rect><rect x="8" y="28" width="104" height="64" rx="13" fill="#173223"></rect><rect class="el" x="80" y="44" width="6" height="13" rx="3" fill="#83FFB5"></rect><rect class="er" x="92" y="44" width="6" height="13" rx="3" fill="#83FFB5"></rect><path class="lw" d="M96 44 L85 51 L96 58" fill="none" stroke="#83FFB5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"></path></svg><p class="dt-t">ميّز · كل التفاصيل <span>Mayyez · All the details</span></p><button type="button" class="cap-lang dt-lang" onClick="{{ toggleLang }}" aria-label="{{ t.nav.langAria }}">{{ t.nav.lang }}</button></div></header>
+<header class="dt-top"><div class="wrap dt-in"><svg class="brand-logo brand-sym" viewBox="0 0 120 100" role="img" aria-label="Mayyez"><rect x="8" y="8" width="104" height="64" rx="13" fill="#83FFB5"></rect><rect x="8" y="28" width="104" height="64" rx="13" fill="#173223"></rect><rect class="el" x="80" y="44" width="6" height="13" rx="3" fill="#83FFB5"></rect><rect class="er" x="92" y="44" width="6" height="13" rx="3" fill="#83FFB5"></rect><path class="lw" d="M96 44 L85 51 L96 58" fill="none" stroke="#83FFB5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"></path></svg><p class="dt-t">ميّــــز · كل التفاصيل <span>Mayyez · All the details</span></p><button type="button" class="cap-lang dt-lang" onClick="{{ toggleLang }}" aria-label="{{ t.nav.langAria }}">{{ t.nav.lang }}</button></div></header>
 
 <main>
 <!-- TRY -->
@@ -1471,7 +1474,7 @@ button.app{cursor:pointer}
 <div class="{{ ty.sc4 }}" aria-hidden="{{ ty.hid4 }}" role="group" aria-roledescription="slide" aria-label="{{ ty.s4.t }}">
 <div class="ty-ex"><span class="ty-n">05 / 06</span><h3 class="ty-st">{{ ty.s4.t }}</h3><p class="ty-sd">{{ ty.s4.d }}</p><p class="ty-hint">{{ ty.s4.h }}</p><ol class="nf-steps"><sc-for list="{{ ty.nsteps }}" as="s" hint-placeholder-count="3"><li class="{{ s.cls }}"><b>{{ s.num }}</b>{{ s.t }}</li></sc-for></ol><p class="ty-note">{{ ty.x.nfcNote }}</p><div class="ty-ctl"><button type="button" class="btn btn-primary mag" onClick="{{ ty.nfcAct }}" disabled="{{ ty.nfcBusy }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"></path><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"></path><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"></path><path d="M16.37 2a20.16 20.16 0 0 1 0 20"></path></svg>{{ ty.nfcLabel }}</button></div></div>
 <div class="ty-stage {{ ty.nfcCls }}">
-<div class="nf-stand" aria-hidden="true"><span class="nf-rip"><i></i><i></i><i></i></span><img src="assets/logo-bdce3f80.png" alt=""><span class="nf-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"></path><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"></path><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"></path><path d="M16.37 2a20.16 20.16 0 0 1 0 20"></path></svg></span><span class="nf-tx">{{ ty.x.stand }}</span></div>
+<div class="nf-stand" aria-hidden="true"><span class="nf-rip"><i></i><i></i><i></i></span><svg class="gen-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"></rect><path d="M3 10h18"></path></svg><span class="nf-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"></path><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"></path><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"></path><path d="M16.37 2a20.16 20.16 0 0 1 0 20"></path></svg></span><span class="nf-tx">{{ ty.x.stand }}</span></div>
 <div class="mini nf-ph" style="transform: {{ ty.phTf }}" role="img" aria-label="{{ ty.phAria }}"><div class="mini-s">
 <span class="mini-isl"></span>
 <div class="nf-s0"><span>{{ ty.x.idle }}</span></div>
@@ -1879,7 +1882,7 @@ button.app{cursor:pointer}
 <div class="pass-motif m2" style="border-color: rgba(155,218,171,.08)"></div>
 <div class="pass-sheen"></div>
 <div class="pass-in">
-<div class="pass-top"><img class="hub-logo" src="assets/logo-bdce3f80.png" alt="Mayyez"><span class="pass-f end"><span class="pl">{{ t.int.cardL }}</span><span class="pv">{{ t.int.cardV }}</span></span></div>
+<div class="pass-top"><svg class="hub-logo" viewBox="0 0 120 100" role="img" aria-label="MAYYEZ" style="width:44px;height:auto"><rect x="8" y="8" width="104" height="64" rx="13" fill="#83FFB5"></rect><rect x="8" y="28" width="104" height="64" rx="13" fill="#173223"></rect><rect x="80" y="44" width="6" height="13" rx="3" fill="#83FFB5"></rect><rect x="92" y="44" width="6" height="13" rx="3" fill="#83FFB5"></rect></svg><span class="pass-f end"><span class="pl">{{ t.int.cardL }}</span><span class="pv">{{ t.int.cardV }}</span></span></div>
 <div class="pass-main"><span class="pl">{{ t.int.yourL }}</span><span class="pp">{{ t.int.yourV }}</span></div>
 <div class="pass-row"><span class="pass-f"><span class="pl">{{ t.int.statusL }}</span><span class="pv">{{ t.int.statusV }}</span></span></div>
 </div>
@@ -2208,8 +2211,8 @@ class Component extends DCLogic {
         foot: { line: 'Your world. One wallet. Businesses and data shown are fictional samples.', copy: '© 2026 Mayyez. All rights reserved.' }
       },
       ar: {
-        brand: 'ميّز',
-        nav: { home: 'الصفحة الرئيسية لميّز', aria: 'القائمة الرئيسية', footAria: 'روابط التذييل', sol: 'الحلول', how: 'شلون يشتغل', biz: 'للأعمال', contact: 'تواصل ويّانا', start: 'ابدأ هسه', open: 'افتح القائمة', close: 'سكّر القائمة', lang: 'EN', langAria: 'Switch to English' },
+        brand: 'ميّــــز',
+        nav: { home: 'الصفحة الرئيسية لميّــــز', aria: 'القائمة الرئيسية', footAria: 'روابط التذييل', sol: 'الحلول', how: 'شلون يشتغل', biz: 'للأعمال', contact: 'تواصل ويّانا', start: 'ابدأ هسه', open: 'افتح القائمة', close: 'سكّر القائمة', lang: 'EN', langAria: 'Switch to English' },
         hero: { eyebrow: 'بطاقات رقمية لمحفظة عملائك', l1: 'كل عضوية. كل مكافأة. كل تجربة.', l2: 'بمحفظة وحدة.', cta1: 'سوّي بطاقتك الرقمية', cta2: 'اكتشف التجربة', aria: 'مجموعة من ست بطاقات رقمية تجريبية: عضوية، ولاء، تذكرة، نادي رياضي، بطاقة هدية واشتراك' },
         wal: { eyebrow: 'المحفظة', h: 'محفظة وحدة. إمكانيات ما تخلص.', p: 'اضغط على أي بطاقة حتى تفتحها، بالضبط مثل المحفظة اللي بجيبك.', pick: 'اختار بطاقة', pickHint: 'ست بطاقات تجريبية لست أنواع من العلاقة ويّا الزبون. اختار وحدة من هنا أو من المحفظة.', what: 'شنو تسوّي', prev: 'البطاقة السابقة', next: 'البطاقة التالية', close: 'رجوع للمحفظة', swipe: 'اضغط على بطاقة، وبعدين اسحب بين البطاقات', of: 'من', open: 'افتح', closeCard: 'سكّر' },
         tf: { eyebrow: 'بطاقة وحدة، لكل دور', h: 'بطاقة وحدة. لكل طريقة تتواصل بيها.', p: 'كمّل نزول. نفس البطاقة تصير اللي يحتاجه شغلك.', stages: [['العضوية', 'فئات ومزايا وتجديد.'], ['الولاء', 'أختام ونقاط تتجمع.'], ['التذاكر', 'دخول ومقاعد وتحديثات مباشرة.'], ['بطاقات الهدايا', 'رصيد دايماً محدّث.'], ['الاشتراكات', 'خطط وتوصيل وتجديد.']], aria: 'بطاقة وحدة تتحول ويّا النزول. شكلها الحالي: ' },
@@ -2218,12 +2221,12 @@ class Component extends DCLogic {
         times: { now: 'هسه', t1: 'قبل 2 د', t2: 'قبل 14 د', t3: 'قبل ساعة', t4: 'قبل 3 س' },
         people: { sara: 'سارة الأمين', ahmed: 'أحمد ر.', mariam: 'مريم ك.', hassan: 'حسن ت.', rana: 'رنا س.' },
         gal: { eyebrow: 'المجموعة', h: 'بطاقة لكل نوع من العلاقات.', p: 'هيكل واحد وست شخصيات. اضغط على أي بطاقة حتى تقلبها.', does: 'شنو تسوّي', tap: 'اضغط حتى تقلبها', turn: 'اضغط حتى ترجعها', flipAria: 'اقلب البطاقة: ', cats: [['العضويات', 'أسود فاخر وشمبانيا', 'للنوادي والصالات والأماكن الخاصة بالأعضاء.'], ['الولاء', 'نعناعي هادئ وكريمي', 'للمقاهي والمطاعم والزبائن الدائمين.'], ['الفعاليات', 'عنابي عميق', 'للحفلات والمؤتمرات والمهرجانات.'], ['بطاقات الهدايا', 'مرجاني دافئ', 'للبوتيكات والصالونات وأي محل يبيع هدايا.'], ['الاشتراكات', 'أزرق ليلي', 'لخطط الوجبات والخدمات والاشتراكات المتجددة.'], ['دخول VIP', 'لمسة معدنية', 'للافتتاحات والإطلاقات وقوائم الضيوف.']] },
-        how: { eyebrow: 'شلون تشتغل ميّز', h: 'ثلاث خطوات. وتواصل ما ينتهي.', steps: [['صمّم', 'تصمّم بطاقتك الرقمية وتخصّصها على هويتك.'], ['شارك', 'عملائك يستلمون رابط أو رمز QR ويضيفون البطاقة لمحفظتهم الرقمية.'], ['تواصل', 'تدير العضويات والمكافآت وتفاعل العملاء من مكان واحد.']], brand: 'علامتك', ptsL: 'النقاط', memL: 'العضو', member: 'زبونك', noL: 'الرقم', sinceL: 'منذ', designer: 'مصمم البطاقة', tLogo: 'الشعار', tName: 'اسم العضو', tQr: 'رمز QR', tPts: 'رصيد النقاط', addApple: 'أضف إلى Apple Wallet', addGoogle: 'أضف إلى Google Wallet', scan: 'امسح الرمز أو افتح الرابط', n1: '+50 نقطة', n2: 'تجددت العضوية', n3: 'عرض جديد انفتح لك', aria: 'رسم متحرك للخطوة الحالية: ' },
-        int: { eyebrow: 'التكاملات', h: 'يشتغل ويّا شغلك.', ok: 'مدعوم', plan: 'مخطط له', dev: 'يحتاج تطوير إضافي', walletS: 'إضافة البطاقة بضغطة وحدة', qrN: 'الاستبدال عبر QR', qrS: 'امسح عند أي كاشير بالموبايل', shopS: 'مزامنة العملاء والمكافآت. مو وسيلة دفع.', apiN: 'أنظمة الأعمال والـ API', apiS: 'أنظمة البيع وإدارة العملاء والأنظمة الخاصة', cardL: 'البطاقة', cardV: 'فعّالة', yourL: 'بطاقتك', yourV: 'علامتك', statusL: 'مربوطة ويّا', statusV: 'أدواتك', note: 'حالات التكامل المعروضة للتوضيح، ولازم تتأكد لكل مشروع. بطاقات ميّز للعضويات والولاء والتذاكر والدخول، ومو وسيلة دفع لاتلامسية.' },
-        mx: { eyebrow: 'بجيب زبونك', h: 'كأنها كانت دايماً بجيبك.', steps: [['البطاقات تدخل للمحفظة.', 'كل بطاقة يصدرها أي محل تنحط ويّا باقي البطاقات.'], ['تختار العضوية.', 'ضغطة وحدة تجيبها للواجهة.'], ['يطلع رمز QR.', 'جاهز للمسح عند الكاشير.'], ['تُستبدل المكافأة.', 'عشر أختام صارت فلات وايت مجاني.'], ['والبطاقة تتحدث.', 'الأختام ترجع من جديد والمكافآت تزيد، بدون أي تطبيق.']], qrCap: 'اعرضها عند الكاشير', redeemed: 'تم استبدال المكافأة', reward: 'فلات وايت مجاني · ريتشوال كوفي', updated: 'تحدّثت البطاقة', earned: '5 مكافآت لحد هسه', next: 'المكافأة الجاية بعد 10 أختام', aria: 'موبايل يعرض محفظة ميّز. الخطوة الحالية: ' },
+        how: { eyebrow: 'شلون تشتغل ميّــــز', h: 'ثلاث خطوات. وتواصل ما ينتهي.', steps: [['صمّم', 'تصمّم بطاقتك الرقمية وتخصّصها على هويتك.'], ['شارك', 'عملائك يستلمون رابط أو رمز QR ويضيفون البطاقة لمحفظتهم الرقمية.'], ['تواصل', 'تدير العضويات والمكافآت وتفاعل العملاء من مكان واحد.']], brand: 'علامتك', ptsL: 'النقاط', memL: 'العضو', member: 'زبونك', noL: 'الرقم', sinceL: 'منذ', designer: 'مصمم البطاقة', tLogo: 'الشعار', tName: 'اسم العضو', tQr: 'رمز QR', tPts: 'رصيد النقاط', addApple: 'أضف إلى Apple Wallet', addGoogle: 'أضف إلى Google Wallet', scan: 'امسح الرمز أو افتح الرابط', n1: '+50 نقطة', n2: 'تجددت العضوية', n3: 'عرض جديد انفتح لك', aria: 'رسم متحرك للخطوة الحالية: ' },
+        int: { eyebrow: 'التكاملات', h: 'يشتغل ويّا شغلك.', ok: 'مدعوم', plan: 'مخطط له', dev: 'يحتاج تطوير إضافي', walletS: 'إضافة البطاقة بضغطة وحدة', qrN: 'الاستبدال عبر QR', qrS: 'امسح عند أي كاشير بالموبايل', shopS: 'مزامنة العملاء والمكافآت. مو وسيلة دفع.', apiN: 'أنظمة الأعمال والـ API', apiS: 'أنظمة البيع وإدارة العملاء والأنظمة الخاصة', cardL: 'البطاقة', cardV: 'فعّالة', yourL: 'بطاقتك', yourV: 'علامتك', statusL: 'مربوطة ويّا', statusV: 'أدواتك', note: 'حالات التكامل المعروضة للتوضيح، ولازم تتأكد لكل مشروع. بطاقات ميّــــز للعضويات والولاء والتذاكر والدخول، ومو وسيلة دفع لاتلامسية.' },
+        mx: { eyebrow: 'بجيب زبونك', h: 'كأنها كانت دايماً بجيبك.', steps: [['البطاقات تدخل للمحفظة.', 'كل بطاقة يصدرها أي محل تنحط ويّا باقي البطاقات.'], ['تختار العضوية.', 'ضغطة وحدة تجيبها للواجهة.'], ['يطلع رمز QR.', 'جاهز للمسح عند الكاشير.'], ['تُستبدل المكافأة.', 'عشر أختام صارت فلات وايت مجاني.'], ['والبطاقة تتحدث.', 'الأختام ترجع من جديد والمكافآت تزيد، بدون أي تطبيق.']], qrCap: 'اعرضها عند الكاشير', redeemed: 'تم استبدال المكافأة', reward: 'فلات وايت مجاني · ريتشوال كوفي', updated: 'تحدّثت البطاقة', earned: '5 مكافآت لحد هسه', next: 'المكافأة الجاية بعد 10 أختام', aria: 'موبايل يعرض محفظة ميّــــز. الخطوة الحالية: ' },
         phone: { wallet: 'المحفظة' },
-        fin: { p: 'خلّي كل تعامل ويّا عملائك علاقة تدوم.', cta1: 'ابدأ ويّا ميّز', cta2: 'احچي ويّا فريقنا' },
-        foot: { line: 'عالمك. بمحفظة وحدة. المحلات والبيانات المعروضة وهمية للتوضيح.', copy: '© 2026 ميّز. جميع الحقوق محفوظة.' }
+        fin: { p: 'خلّي كل تعامل ويّا عملائك علاقة تدوم.', cta1: 'ابدأ ويّا ميّــــز', cta2: 'احچي ويّا فريقنا' },
+        foot: { line: 'عالمك. بمحفظة وحدة. المحلات والبيانات المعروضة وهمية للتوضيح.', copy: '© 2026 ميّــــز. جميع الحقوق محفوظة.' }
       }
     };
     return this._dict;
@@ -2254,7 +2257,7 @@ class Component extends DCLogic {
         how: { eyebrow: 'From first visit to next purchase.', h: 'Turn customers into regulars.', nfc: 'Tap to join', added: 'Added to Apple Wallet', welcome: 'Welcome back, Sara', visit: 'Visit 12 · Reward unlocked',
           steps: [['Join', 'Customers scan or tap to register.'], ['Save', 'Their digital card is added to their phone’s Wallet.'], ['Engage', 'They earn rewards, receive eligible updates and access member benefits.'], ['Return', 'Your business gives them more reasons to come back.']] },
         gal: { eyebrow: 'The collection', h: 'Less plastic. Less friction. More connection.', p: 'Stop printing cards that customers forget.\nStop asking customers to download another app.\nStart building relationships that last beyond the first transaction.' },
-        cl: { eyebrow: 'Already in their pockets', h: 'Real businesses. Real cards.', p: 'These businesses already give their customers a digital card with Mayyez.', sample: 'Sara Al-Amin', since: 'Member since', note: 'Customer names and card details shown are illustrative.', sls: { kind: 'Clothing brand · Loyalty card', hl: 'Points', hv: '1,250', pl: 'Member', fl: 'Card', fv: 'Loyalty' }, sb: { kind: 'Cloud kitchen · Rewards card', hl: 'Points', hv: '320', pl: 'Member', fl: 'Card', fv: 'Rewards' }, hm: { kind: 'Gym · Membership card', hl: 'Status', hv: 'Active', pl: 'Member', fl: 'Entry', fv: 'QR' } },
+        cl: { eyebrow: 'Already in their pockets', h: 'Real businesses. Real cards.', p: 'These businesses already give their customers a digital card with Mayyez.', sample: 'Sara Al-Amin', since: 'Member since', note: 'Customer names and card details shown are illustrative.', shop: { kind: 'Clothing brand · Loyalty card', hl: 'Points', hv: '1,250', pl: 'Member', fl: 'Card', fv: 'Loyalty' }, sb: { kind: 'Cloud kitchen · Rewards card', hl: 'Points', hv: '320', pl: 'Member', fl: 'Card', fv: 'Rewards' }, hm: { kind: 'Gym · Membership card', hl: 'Status', hv: 'Active', pl: 'Member', fl: 'Entry', fv: 'QR' } },
         fin: { h: 'Your business deserves a place in their wallet.', cta: 'Get Started' }
       },
       ar: {
@@ -2271,7 +2274,7 @@ class Component extends DCLogic {
         how: { eyebrow: 'من أول زيارة للشراء الجاي.', h: 'حوّل زبائنك لزبائن دائمين.', nfc: 'المس واشترك', added: 'انضافت لـ Apple Wallet', welcome: 'هلا بيچ من جديد يا سارة', visit: 'الزيارة 12 · انفتحت مكافأة',
           steps: [['اشترك', 'الزبون يمسح أو يلمس حتى يسجّل.'], ['احفظ', 'بطاقته الرقمية تنضاف لمحفظة موبايله.'], ['تفاعل', 'يجمع مكافآت، توصله التحديثات المتاحة، ويستفاد من مزايا الأعضاء.'], ['ارجع', 'وشغلك ينطيه أسباب أكثر حتى يرجع.']] },
         gal: { eyebrow: 'المجموعة', h: 'بلاستيك أقل. تعقيد أقل. تواصل أكثر.', p: 'بطّل تطبع بطاقات الزبائن ينسونها.\nبطّل تطلب من زبائنك ينزّلون تطبيق ثاني.\nوابدأ تبني علاقات تدوم لما بعد أول عملية شراء.' },
-        cl: { eyebrow: 'صارت بجيوبهم', h: 'محلات حقيقية. وبطاقات حقيقية.', p: 'هذني المحلات دا تنطي زبائنها بطاقة رقمية ويّا ميّز.', sample: 'سارة الأمين', since: 'عضو منذ', note: 'أسماء الزبائن وتفاصيل البطاقات المعروضة توضيحية.', sls: { kind: 'براند ملابس · بطاقة ولاء', hl: 'النقاط', hv: '1,250', pl: 'العضو', fl: 'البطاقة', fv: 'ولاء' }, sb: { kind: 'مطبخ سحابي · بطاقة مكافآت', hl: 'النقاط', hv: '320', pl: 'العضو', fl: 'البطاقة', fv: 'مكافآت' }, hm: { kind: 'نادي رياضي · بطاقة عضوية', hl: 'الحالة', hv: 'فعّالة', pl: 'العضو', fl: 'الدخول', fv: 'QR' } },
+        cl: { eyebrow: 'صارت بجيوبهم', h: 'محلات حقيقية. وبطاقات حقيقية.', p: 'هذني المحلات دا تنطي زبائنها بطاقة رقمية ويّا ميّــــز.', sample: 'سارة الأمين', since: 'عضو منذ', note: 'أسماء الزبائن وتفاصيل البطاقات المعروضة توضيحية.', shop: { kind: 'براند ملابس · بطاقة ولاء', hl: 'النقاط', hv: '1,250', pl: 'العضو', fl: 'البطاقة', fv: 'ولاء' }, sb: { kind: 'مطبخ سحابي · بطاقة مكافآت', hl: 'النقاط', hv: '320', pl: 'العضو', fl: 'البطاقة', fv: 'مكافآت' }, hm: { kind: 'نادي رياضي · بطاقة عضوية', hl: 'الحالة', hv: 'فعّالة', pl: 'العضو', fl: 'الدخول', fv: 'QR' } },
         fin: { h: 'شغلك يستاهل مكان بمحفظتهم.', cta: 'ابدأ هسه' }
       }
     };
@@ -2445,14 +2448,14 @@ class Component extends DCLogic {
   heroCopy() {
     if (this._hzc) return this._hzc;
     this._hzc = {
-      ar: { dotsAria: 'اختار بطاقة', own: 'موبايلك نفسه.', jLabels: ['مسح QR', 'فتح رابط', 'لمسة NFC'], restart: 'أعد العرض', edH: 'محفظة موبايلك مو بس للدفع.', edS: 'بطاقاتك، عضوياتك ومكافآتك، كلها بموبايلك.', edN: 'ما تحتاج تفعّل الدفع اللاتلامسي، ولا تربط حساب بنكي، ولا تدخل بطاقة بنكية. التوافق يعتمد على الجهاز وخدمة المحفظة، والتسجيل وإضافة البطاقة يحتاجون إنترنت.', day: 'الخميس', a1: 'التقويم', a2: 'الصور', a3: 'الخرائط', a4: 'الطقس', a5: 'الساعة', a6: 'الملاحظات', a7: 'الإعدادات', a8: 'المحفظة', a9: 'الرسائل', a10: 'الكاميرا', msgName: 'المقهى', msgTxt: 'هلا! انضم لنادي مكافآت المقهى واجمع نقاط بكل طلب.', lnkT: 'بطاقة مكافآت المقهى', webH: 'نادي مكافآت المقهى', webS: 'أضف بطاقتك لمحفظة موبايلك.', addBtn: 'أضف إلى Apple Wallet', gAlt: 'متوفرة أيضاً لـ Google Wallet', webNote: 'بدون تطبيق · بدون بطاقة بنكية', webOffT: 'التسجيل يحتاج اتصال بالإنترنت', webOffS: 'البطاقات المحفوظة تبقى تشتغل بدون إنترنت.', shT: 'إضافة إلى المحفظة', shCancel: 'إلغاء', shOk: 'إضافة', addedT: 'صارت بجيبك.', addedS: 'بدون تطبيق ميّز. البطاقة بمحفظة موبايلك.', walT: 'المحفظة', walOff: 'ماكو اتصال · البطاقات المحفوظة تشتغل', banQr: 'رمز QR', banNfc: 'علامة NFC', banOpen: 'افتح الرابط', tent: 'امسح وانضم لنادينا', standT: 'المس هنا', homeA: 'الرجوع للشاشة الرئيسية',  pause: 'إيقاف مؤقت', play: 'تشغيل', pick: 'اعرض: ', hlQ: 'ميّز زبائنك.', hlA: 'يتميّز شغلك.', sup: 'حوّل بطاقات شغلك إلى تجربة رقمية تبقى ويا زبائنك.', exp: 'عضويات، مكافآت، عروض وتذاكر، مباشرة بمحفظة الموبايل.',
-        cta1: 'اكتشف ميّز لشغلك', cta2: 'جرّبها بنفسك', see: 'شوف', showing: 'دا يعرض',
+      ar: { dotsAria: 'اختار بطاقة', own: 'موبايلك نفسه.', jLabels: ['مسح QR', 'فتح رابط', 'لمسة NFC'], restart: 'أعد العرض', edH: 'محفظة موبايلك مو بس للدفع.', edS: 'بطاقاتك، عضوياتك ومكافآتك، كلها بموبايلك.', edN: 'ما تحتاج تفعّل الدفع اللاتلامسي، ولا تربط حساب بنكي، ولا تدخل بطاقة بنكية. التوافق يعتمد على الجهاز وخدمة المحفظة، والتسجيل وإضافة البطاقة يحتاجون إنترنت.', day: 'الخميس', a1: 'التقويم', a2: 'الصور', a3: 'الخرائط', a4: 'الطقس', a5: 'الساعة', a6: 'الملاحظات', a7: 'الإعدادات', a8: 'المحفظة', a9: 'الرسائل', a10: 'الكاميرا', msgName: 'المقهى', msgTxt: 'هلا! انضم لنادي مكافآت المقهى واجمع نقاط بكل طلب.', lnkT: 'بطاقة مكافآت المقهى', webH: 'نادي مكافآت المقهى', webS: 'أضف بطاقتك لمحفظة موبايلك.', addBtn: 'أضف إلى Apple Wallet', gAlt: 'متوفرة أيضاً لـ Google Wallet', webNote: 'بدون تطبيق · بدون بطاقة بنكية', webOffT: 'التسجيل يحتاج اتصال بالإنترنت', webOffS: 'البطاقات المحفوظة تبقى تشتغل بدون إنترنت.', shT: 'إضافة إلى المحفظة', shCancel: 'إلغاء', shOk: 'إضافة', addedT: 'صارت بجيبك.', addedS: 'بدون تطبيق ميّــــز. البطاقة بمحفظة موبايلك.', walT: 'المحفظة', walOff: 'ماكو اتصال · البطاقات المحفوظة تشتغل', banQr: 'رمز QR', banNfc: 'علامة NFC', banOpen: 'افتح الرابط', tent: 'امسح وانضم لنادينا', standT: 'المس هنا', homeA: 'الرجوع للشاشة الرئيسية',  pause: 'إيقاف مؤقت', play: 'تشغيل', pick: 'اعرض: ', hlQ: 'ميّــــز زبائنك.', hlA: 'يتميّز شغلك.', sup: 'حوّل بطاقات شغلك إلى تجربة رقمية تبقى ويا زبائنك.', exp: 'عضويات، مكافآت، عروض وتذاكر، مباشرة بمحفظة الموبايل.',
+        cta1: 'اكتشف ميّــــز لشغلك', cta2: 'جرّبها بنفسك', see: 'شوف', showing: 'دا يعرض',
         bens: [{ w: 'بدون', r: 'تطبيق تنزّله.', m: 'app' }, { w: 'بدون', r: 'بطاقات بلاستيك تضيع.', m: 'plastic' }, { w: 'بدون', r: 'إنترنت.', m: 'offline' }],
         cards: [{ t: 'العضويات', d: 'نادي رياضي: عضوية تغني عن البلاستيك، والحالة دايماً محدّثة.' }, { t: 'مكافآت الولاء', d: 'مقهى: نقاط وأختام تتجمع بكل طلب.' }, { t: 'العروض الحصرية', d: 'متجر ملابس: عرض للأعضاء ينحفظ بمحفظة الزبون.' }, { t: 'دخول الفعاليات', d: 'تذكرة رقمية تنمسح عند البوابة، حتى بدون إنترنت ويّا الأنظمة المتوافقة.' }],
         mApp: 'الزبون يفتح رابط التسجيل، وبطاقة النادي الرياضي تنحفظ مباشرة بمحفظة موبايله.', mPlastic: 'البطاقات البلاستيكية تصير بطاقات رقمية، كلها بمحفظة وحدة.', mPlasticDone: 'صارت كلها بمحفظة وحدة. ولا بطاقة بلاستيك.',
         mOn: 'طفّي الاتصال وشوف شنو يصير للبطاقة المحفوظة.', mOff: 'ماكو اتصال، والبطاقة المحفوظة بعدها تنعرض. التسجيل والتحديثات المباشرة تحتاج اتصال.',
         linkT: 'سجّل ببطاقة النادي الرياضي', added: 'تمت إضافة البطاقة إلى المحفظة', online: 'متصل', offline: 'ماكو اتصال', saved: 'محفوظة · تنعرض بدون إنترنت',
-        tryOff: 'جرّب طفّي الإنترنت', turnOn: 'شغّل الإنترنت', stillT: 'الإنترنت مطفي.', stillS: 'وميّز بعده يشتغل!', net: 'الإنترنت', onL: 'شغّال', offL: 'مطفي', netQ: 'الإنترنت مطفي؟ ماكو مشكلة.', works: 'ميّز بعده يشتغل!', walletT: 'المحفظة', scan: 'اعرضها عند الكاشير', scanS: 'جاهزة للمسح', scanOff: 'تنعرض حتى بدون إنترنت', demo: 'عرض توضيحي · تفاصيل البطاقات للتوضيح' },
+        tryOff: 'جرّب طفّي الإنترنت', turnOn: 'شغّل الإنترنت', stillT: 'الإنترنت مطفي.', stillS: 'وميّــــز بعده يشتغل!', net: 'الإنترنت', onL: 'شغّال', offL: 'مطفي', netQ: 'الإنترنت مطفي؟ ماكو مشكلة.', works: 'ميّــــز بعده يشتغل!', walletT: 'المحفظة', scan: 'اعرضها عند الكاشير', scanS: 'جاهزة للمسح', scanOff: 'تنعرض حتى بدون إنترنت', demo: 'عرض توضيحي · تفاصيل البطاقات للتوضيح' },
       en: { dotsAria: 'Choose a card', own: 'Your own phone.', jLabels: ['Scan QR', 'Open link', 'NFC tap'], restart: 'Restart', edH: 'Your phone’s wallet isn’t just for payments.', edS: 'Your cards, memberships and rewards, all on your phone.', edN: 'No contactless payments to activate, no bank account to connect and no bank card details to enter. Compatibility depends on the device and wallet service; registration and adding a card need an internet connection.', day: 'THU', a1: 'Calendar', a2: 'Photos', a3: 'Maps', a4: 'Weather', a5: 'Clock', a6: 'Notes', a7: 'Settings', a8: 'Wallet', a9: 'Messages', a10: 'Camera', msgName: 'Café', msgTxt: 'Hi! Join the café rewards club and collect points on every order.', lnkT: 'Café rewards card', webH: 'Café rewards club', webS: 'Add your card to your phone’s wallet.', addBtn: 'Add to Apple Wallet', gAlt: 'Also available for Google Wallet', webNote: 'No app · No bank card', webOffT: 'Registration needs an internet connection', webOffS: 'Saved cards keep working offline.', shT: 'Add to Wallet', shCancel: 'Cancel', shOk: 'Add', addedT: 'In your pocket.', addedS: 'No Mayyez app. The card lives in your phone’s wallet.', walT: 'Wallet', walOff: 'No connection · saved cards still work', banQr: 'QR code', banNfc: 'NFC tag', banOpen: 'Open link', tent: 'Scan to join our club', standT: 'Tap here', homeA: 'Back to home screen',  pause: 'Pause', play: 'Play', pick: 'Show: ', hlQ: 'Set your customers apart.', hlA: 'Set your business apart.', sup: 'Turn your business cards into a digital experience that stays with your customers.', exp: 'Memberships, rewards, offers and tickets, straight to the phone’s Wallet.',
         cta1: 'Discover Mayyez for your business', cta2: 'Try it yourself', see: 'See', showing: 'Showing',
         bens: [{ w: 'No', r: 'app to download.', m: 'app' }, { w: 'No', r: 'plastic cards to lose.', m: 'plastic' }, { w: 'No', r: 'internet needed.', m: 'offline' }],
@@ -2610,9 +2613,9 @@ class Component extends DCLogic {
   tryCopy() {
     if (this._tyc) return this._tyc;
     this._tyc = {
-      ar: { eyebrow: 'جرّبها بنفسك', h: 'جرّب ميّز مثل ما يستخدمها زبونك.', p: 'اشتري وجبة وجمّع أختام، أو سجّل بلمسة على ستاند NFC. المطعم هنا وهمي للتوضيح.', demo: 'عرض توضيحي',
+      ar: { eyebrow: 'جرّبها بنفسك', h: 'جرّب ميّــــز مثل ما يستخدمها زبونك.', p: 'اشتري وجبة وجمّع أختام، أو سجّل بلمسة على ستاند NFC. المطعم هنا وهمي للتوضيح.', demo: 'عرض توضيحي',
         p2: 'ست خدمات، وحدة ورا الثانية. اسحب أو استخدم الأسهم وجرّب كل وحدة.', prevA: 'الخدمة السابقة', nextA: 'الخدمة التالية', sbName: 'المقهى', memBtn: 'سجّل دخول', memMsg: 'أهلاً علي · الزيارة رقم {n}', evScanBtn: 'امسح عند البوابة', evAgain: 'امسحها مرة ثانية', evReset: 'تذكرة جديدة', evOk: 'تذكرة صالحة · ادخل من البوابة B', evUsed: 'التذكرة مستخدمة مسبقاً', evNote: 'التحقق يشتغل حتى بدون إنترنت ويّا الأنظمة المتوافقة.', ofBtn: 'استخدم العرض', ofReset: 'رجّع العرض', ofCodeL: 'كود العرض', ofOk: 'انطبق الخصم', upBtn: 'أرسل تحديث', upMsg: 'حصلت على 50 نقطة. رصيدك: {p}', upNote: 'التحديثات توصل للبطاقة لما يكون الموبايل متصل وخدمة المحفظة تدعمها.', hints: ['اضغط «اشتري وجبة» وشوف الختم ينضاف.', 'اضغط «سجّل دخول» مثل ما يسوي العضو عند الباب.', 'امسح التذكرة مرتين وشوف شلون يمنع الدخول المكرر.', 'استخدم العرض وشوف الكود ينطبق.', 'قرّب الموبايل من الستاند وشوف البطاقة تنضاف.', 'أرسل تحديث وشوفه يوصل لبطاقة الزبون.'], loyT: 'بطاقة ولاء حيّة', dijla: 'مشويات دجلة', ptsL: 'النقاط', member: 'سارة الأمين', rewardsL: 'المكافآت', ready: 'وجبتك المجانية جاهزة', notifB: 'تحدّثت بطاقتك: وجبتك المجانية جاهزة.', order: 'طلب #{n} · 12,000 د.ع · +1 ختم', redeemedT: 'تم الاستبدال. بالعافية.', hint: 'كل وجبة = ختم. 8 أختام = وجبة مجانية.', buy: 'اشتري وجبة', redeem: 'استبدل المكافأة', stampTip: 'ختم', of: ' من 8',
-        nfcT: 'المس وسجّل', stand: 'المس هنا', idle: 'قرّب الموبايل من الستاند', sheetT: 'انضم لنادي مشويات دجلة', nameL: 'الاسم', phoneL: 'الموبايل', add: 'أضف إلى Apple Wallet', added: 'تمت إضافة البطاقة', nsteps: ['المس الستاند', 'افتح الرابط', 'أضف البطاقة'], go: 'قرّب الموبايل', reset: 'أعد التجربة', nfcNote: 'عرض توضيحي. التسجيل يحتاج إنترنت، وميّز ما يعالج مدفوعات لاتلامسية.', phAria: 'موبايل يعرض خطوة التسجيل الحالية' },
+        nfcT: 'المس وسجّل', stand: 'المس هنا', idle: 'قرّب الموبايل من الستاند', sheetT: 'انضم لنادي مشويات دجلة', nameL: 'الاسم', phoneL: 'الموبايل', add: 'أضف إلى Apple Wallet', added: 'تمت إضافة البطاقة', nsteps: ['المس الستاند', 'افتح الرابط', 'أضف البطاقة'], go: 'قرّب الموبايل', reset: 'أعد التجربة', nfcNote: 'عرض توضيحي. التسجيل يحتاج إنترنت، وميّــــز ما يعالج مدفوعات لاتلامسية.', phAria: 'موبايل يعرض خطوة التسجيل الحالية' },
       en: { eyebrow: 'Try it yourself', h: 'Try Mayyez the way your customers will.', p: 'Buy a meal and collect stamps, or register with a tap on an NFC stand. The restaurant is fictional, for illustration.', demo: 'Demo',
         p2: 'Six services, one at a time. Swipe or use the arrows and try each one.', prevA: 'Previous service', nextA: 'Next service', sbName: 'Café', memBtn: 'Check in', memMsg: 'Welcome, Ali · visit {n}', evScanBtn: 'Scan at the gate', evAgain: 'Scan it again', evReset: 'New ticket', evOk: 'Valid ticket · enter at gate B', evUsed: 'Ticket already used', evNote: 'Verification works even offline with compatible systems.', ofBtn: 'Use the offer', ofReset: 'Reset offer', ofCodeL: 'Offer code', ofOk: 'Discount applied', upBtn: 'Send an update', upMsg: 'You earned 50 points. Balance: {p}', upNote: 'Updates reach the card when the phone is online and the wallet service supports them.', hints: ['Press “Buy a meal” and watch a stamp appear.', 'Press “Check in”, just like a member at the door.', 'Scan the ticket twice and see repeat entry blocked.', 'Use the offer and watch the code apply.', 'Bring the phone to the stand and watch the card get added.', 'Send an update and watch it reach the customer’s card.'], loyT: 'A live loyalty card', dijla: 'Dijla Grill', ptsL: 'Points', member: 'Sara Al-Amin', rewardsL: 'Rewards', ready: 'Your free meal is ready', notifB: 'Your card was updated: your free meal is ready.', order: 'Order #{n} · 12,000 IQD · +1 stamp', redeemedT: 'Redeemed. Enjoy your meal.', hint: 'Every meal = one stamp. 8 stamps = a free meal.', buy: 'Buy a meal', redeem: 'Redeem reward', stampTip: 'Stamp', of: ' of 8',
         nfcT: 'Tap to register', stand: 'Tap here', idle: 'Bring the phone to the stand', sheetT: 'Join the Dijla Grill club', nameL: 'Name', phoneL: 'Mobile', add: 'Add to Apple Wallet', added: 'Card added', nsteps: ['Tap the stand', 'Open the link', 'Add the card'], go: 'Tap the phone', reset: 'Try again', nfcNote: 'Demonstration. Registration needs an internet connection, and Mayyez does not process contactless payments.', phAria: 'Phone showing the current registration step' }
@@ -2661,7 +2664,7 @@ class Component extends DCLogic {
 
   swapLang(l) {
     var self = this;
-    var root = document.querySelector('.carti, .m');
+    var root = document.querySelector('.mz, .m');
     if (root && !this.S().reduced) {
       root.setAttribute('data-swap', '1');
       setTimeout(function () { self.setState({ lang: l, menu: false }); setTimeout(function () { root.removeAttribute('data-swap'); }, 40); }, 160);
